@@ -135,6 +135,15 @@
                   linear-gradient(135deg, #033554 0%, #00639A 52%, #07192D 100%);
     }
 
+    /* Card hover lift */
+    .tariff-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .tariff-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55);
+    }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #070B14; }
@@ -172,22 +181,16 @@
             </filter>
           </defs>
           <g filter="url(#neonGlowHdr)">
-            <!-- Left Radio Waves -->
             <path d="M18 20C11.5 29 11.5 47 18 56" stroke="url(#neonGradHdr)" stroke-width="2.6" stroke-linecap="round"/>
             <path d="M11 26C6.5 32.5 6.5 43.5 11 50" stroke="url(#neonGradHdr)" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
-            <!-- Right Radio Waves -->
             <path d="M74 20C80.5 29 80.5 47 74 56" stroke="url(#neonGradHdr)" stroke-width="2.6" stroke-linecap="round"/>
             <path d="M81 26C85.5 32.5 85.5 43.5 81 50" stroke="url(#neonGradHdr)" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
-            <!-- Vertical SIM Card Outline -->
             <path d="M29 8H54L66 20V63C66 66.3 63.3 69 60 69H29C25.7 69 23 66.3 23 63V14C23 10.7 25.7 8 29 8Z"
                   fill="#070B14" fill-opacity="0.72" stroke="url(#neonGradHdr)" stroke-width="2.8" stroke-linejoin="round"/>
-            <!-- Upper Wi-Fi Arcs inside M notch -->
             <path d="M35.5 21.5C40.5 16.5 48.5 16.5 53.5 21.5" stroke="url(#neonGradHdr)" stroke-width="2.6" stroke-linecap="round"/>
             <path d="M39.5 26C42.3 23.2 46.7 23.2 49.5 26" stroke="url(#neonGradHdr)" stroke-width="2.5" stroke-linecap="round"/>
             <circle cx="44.5" cy="30" r="1.9" fill="#38BDF8"/>
-            <!-- Bold Stylized M -->
             <path d="M28 53V22L44.5 39L61 22V53" stroke="url(#neonGradHdr)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Microchip Tracks & Bottom Pins -->
             <rect x="33.5" y="47" width="22" height="15" rx="3" fill="#0B1222" stroke="url(#neonGradHdr)" stroke-width="1.9"/>
             <path d="M28 52H33.5M28 57H33.5M55.5 52H61M55.5 57H61" stroke="url(#neonGradHdr)" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M38.5 62V66.5M44.5 62V66.5M50.5 62V66.5" stroke="url(#neonGradHdr)" stroke-width="2" stroke-linecap="round"/>
@@ -210,7 +213,7 @@
         <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <button id="openCartBtn" onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-sm font-semibold text-white transition">
           <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3a1 1 0 00.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -218,7 +221,23 @@
           <span class="hidden sm:inline">Корзина</span>
           <span id="cartBadge" class="px-1.5 py-0.5 text-xs font-bold rounded-md bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 min-w-[20px] text-center">0</span>
         </button>
+
+        <!-- Mobile Nav Toggle -->
+        <button onclick="toggleMobileMenu()" aria-label="Меню" class="md:hidden w-9 h-9 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-[#0B1120]/95 px-4 py-3 space-y-2 text-sm font-medium text-slate-300">
+      <a href="#catalog" onclick="toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Тарифы</a>
+      <a href="#checker" onclick="toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Проверка номера</a>
+      <a href="#steps" onclick="toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Подключение</a>
+      <a href="#reviews" onclick="toggleMobileMenu(false)" class="block py-1.5 hover:text-white">Отзывы</a>
+      <a href="#faq" onclick="toggleMobileMenu(false)" class="block py-1.5 hover:text-white">FAQ</a>
     </div>
   </header>
 
@@ -241,7 +260,7 @@
 
         <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
           <div class="glass rounded-2xl px-4 py-3 text-center">
-            <div class="text-xl sm:text-2xl font-extrabold text-white">23</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-white" id="heroCount">24</div>
             <div class="text-[11px] text-slate-400">тарифа в базе</div>
           </div>
           <div class="glass rounded-2xl px-4 py-3 text-center">
@@ -271,7 +290,6 @@
       <!-- Search + Device Filter + Format Filter + Sort -->
       <div class="mt-5 glass rounded-2xl p-3 sm:p-4 space-y-3">
         <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
-          <!-- Search -->
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
@@ -280,14 +298,12 @@
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition" />
           </div>
 
-          <!-- Device filter pills -->
           <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 shrink-0 overflow-x-auto">
             <button data-device="all" onclick="setDeviceFilter('all')" class="device-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">Все устройства</button>
             <button data-device="phone" onclick="setDeviceFilter('phone')" class="device-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">Смартфон</button>
             <button data-device="router" onclick="setDeviceFilter('router')" class="device-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">Роутер и модем</button>
           </div>
 
-          <!-- Sort -->
           <select id="sortSelect" onchange="renderCatalog()"
             class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none focus:border-cyan-500 shrink-0">
             <option value="hits">Сначала хиты</option>
@@ -303,13 +319,14 @@
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Формат подключения:</span>
           <button data-fmt="all" onclick="setFormatFilter('all')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Все форматы</button>
           <button data-fmt="new" onclick="setFormatFilter('new')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Новый номер</button>
-          <button data-fmt="own" onclick="setFormatFilter('own')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">На ваш номер / тариф</button>
+          <button data-fmt="own_num" onclick="setFormatFilter('own_num')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">На ваш номер</button>
+          <button data-fmt="own_tariff" onclick="setFormatFilter('own_tariff')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">На ваш тариф</button>
         </div>
       </div>
 
       <!-- Result Counter -->
       <div class="mt-4 mb-3 flex items-center justify-between text-xs text-slate-400">
-        <span id="catalogCount">Найдено тарифов: 23</span>
+        <span id="catalogCount">Найдено тарифов: 24</span>
         <span class="hidden sm:inline">На фото каждой карточки указан доступный формат номера</span>
       </div>
 
@@ -401,4 +418,1643 @@
       <div id="reviewFormWrap" class="hidden mb-6 glass rounded-2xl p-5 animate-in">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
           <input id="revName" type="text" placeholder="Ваше имя" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500" />
-          <select id="revOp" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-7
+          <select id="revOp" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+            <option value="МТС">МТС</option>
+            <option value="билайн">билайн</option>
+            <option value="МегаФон">МегаФон</option>
+            <option value="Tele2">Tele2</option>
+            <option value="YOTA">YOTA</option>
+          </select>
+          <select id="revStars" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500">
+            <option value="5">★★★★★ (5 из 5)</option>
+            <option value="4">★★★★☆ (4 из 5)</option>
+          </select>
+        </div>
+        <textarea id="revText" rows="2" placeholder="Напишите ваш отзыв о тарифе и скорости интернета..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-500 mb-3"></textarea>
+        <div class="flex justify-end gap-2">
+          <button onclick="toggleReviewForm()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Отмена</button>
+          <button onclick="addReview()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">Опубликовать</button>
+        </div>
+      </div>
+
+      <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-10 pb-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Частые вопросы</h2>
+      <div id="faqList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Footer (Compact Neon Logo + ONLY place mentioning legal notice + Zero contact data) -->
+  <footer class="border-t border-slate-800/80 py-8 bg-slate-950/75">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <a href="#top" class="logo-link flex items-center gap-2">
+        <svg class="logo-svg w-8 h-8 shrink-0" viewBox="0 0 92 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="neonGradFtr" x1="8" y1="6" x2="84" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22D3EE"/>
+              <stop offset="50%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#C084FC"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 20C11.5 29 11.5 47 18 56" stroke="url(#neonGradFtr)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M74 20C80.5 29 80.5 47 74 56" stroke="url(#neonGradFtr)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M29 8H54L66 20V63C66 66.3 63.3 69 60 69H29C25.7 69 23 66.3 23 63V14C23 10.7 25.7 8 29 8Z" fill="#070B14" stroke="url(#neonGradFtr)" stroke-width="3"/>
+          <path d="M35.5 21.5C40.5 16.5 48.5 16.5 53.5 21.5" stroke="url(#neonGradFtr)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M28 53V22L44.5 39L61 22V53" stroke="url(#neonGradFtr)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="33.5" y="47" width="22" height="15" rx="3" fill="#0B1222" stroke="url(#neonGradFtr)" stroke-width="2"/>
+        </svg>
+        <div class="flex items-center gap-2">
+          <span class="font-black text-white text-base">me<span class="logo-tarif-text">tarif</span></span>
+          <span class="text-slate-600">•</span>
+          <span class="text-slate-400">Каталог закрытых тарифов</span>
+        </div>
+      </a>
+      <div class="text-center md:text-right text-[11px] text-slate-500 leading-relaxed max-w-xl">
+        Оформление и активация SIM-карт осуществляются строго по паспорту владельца в соответствии с требованиями Федерального закона №126-ФЗ «О связи». © 2026 metarif
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tariff Details Modal -->
+  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass rounded-3xl max-w-lg w-full p-6 relative animate-in border border-slate-700/70 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-lg bg-slate-900/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center border border-slate-700">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#0B1120] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 92 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="neonGradCart" x1="8" y1="6" x2="84" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22D3EE"/>
+              <stop offset="50%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#C084FC"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 20C11.5 29 11.5 47 18 56" stroke="url(#neonGradCart)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M74 20C80.5 29 80.5 47 74 56" stroke="url(#neonGradCart)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M29 8H54L66 20V63C66 66.3 63.3 69 60 69H29C25.7 69 23 66.3 23 63V14C23 10.7 25.7 8 29 8Z" fill="#070B14" stroke="url(#neonGradCart)" stroke-width="3"/>
+          <path d="M35.5 21.5C40.5 16.5 48.5 16.5 53.5 21.5" stroke="url(#neonGradCart)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M28 53V22L44.5 39L61 22V53" stroke="url(#neonGradCart)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="33.5" y="47" width="22" height="15" rx="3" fill="#0B1222" stroke="url(#neonGradCart)" stroke-width="2"/>
+        </svg>
+        <div>
+          <h3 class="text-base font-extrabold text-white leading-tight">Корзина me<span class="logo-tarif-text">tarif</span></h3>
+          <p class="text-[11px] text-slate-400">Локальное оформление заявки</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="clearCartBtn" onclick="clearCart()" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-rose-500/20 text-[11px] font-semibold text-slate-400 hover:text-rose-300 transition">Очистить</button>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div id="cartFooter" class="p-5 border-t border-slate-800 bg-slate-950/75 space-y-4">
+      <div id="checkoutForm" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Способ подключения</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="setConnectType('Новый номер')" data-ctype="Новый номер" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">Новый номер</button>
+            <button type="button" onclick="setConnectType('На ваш номер')" data-ctype="На ваш номер" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">На ваш номер</button>
+            <button type="button" onclick="setConnectType('На ваш тариф')" data-ctype="На ваш тариф" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">На ваш тариф</button>
+            <button type="button" onclick="setConnectType('eSIM')" data-ctype="eSIM" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">eSIM</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="orderRegion" type="text" placeholder="Регион / город" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-500" />
+          <input id="orderComment" type="text" placeholder="Комментарий (опц.)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm text-slate-400">Итого к подключению:</span>
+        <span id="cartTotal" class="text-xl font-black text-white">0 ₽</span>
+      </div>
+
+      <button id="submitOrderBtn" onclick="createLocalOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
+        Сформировать заявку
+      </button>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Modal -->
+  <div id="orderModal" onclick="if(event.target===this) closeOrderModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass rounded-3xl max-w-md w-full p-6 border border-emerald-500/30 animate-in">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-white text-center">Заявка сформирована</h3>
+      <div class="text-center mt-1">
+        <span id="orderIdBadge" class="inline-block px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold text-sm">MT-0000</span>
+      </div>
+      <pre id="orderSummaryText" class="mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 whitespace-pre-wrap font-mono leading-relaxed max-h-56 overflow-y-auto"></pre>
+      <div class="mt-4 flex gap-2">
+        <button id="copyOrderBtn" onclick="copyOrderText()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+          Скопировать состав заявки
+        </button>
+        <button onclick="closeOrderModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх"
+    class="fixed bottom-5 right-5 z-30 hidden w-10 h-10 rounded-xl glass border border-slate-700 hover:border-cyan-400 text-cyan-400 flex items-center justify-center shadow-lg transition">
+    ↑
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-cyan-500/40 text-xs font-semibold text-white shadow-xl"></div>
+
+<script>
+// =====================================================
+// 1. SAFE STORAGE (works inside iframe & local HTML)
+// =====================================================
+const SafeStorage = (() => {
+  const mem = {};
+  return {
+    get(key, fallback) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return key in mem ? mem[key] : fallback;
+      }
+    },
+    set(key, val) {
+      mem[key] = val;
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+  };
+})();
+
+// =====================================================
+// 2. OPERATORS & CONNECTION FORMAT STYLES
+// =====================================================
+const OPERATORS = [
+  { id: 'all', name: 'ВСЕ СЕТИ', accent: '#38BDF8', glow: 'rgba(56,189,248,0.45)', chip: 'gold' },
+  { id: 'mts', name: 'МТС', accent: '#E30611', glow: 'rgba(227,6,17,0.50)', chip: 'gold' },
+  { id: 'beeline', name: 'билайн', accent: '#FFCC00', glow: 'rgba(255,204,0,0.45)', chip: 'gold' },
+  { id: 'megafon', name: 'МегаФон', accent: '#00B956', glow: 'rgba(0,185,86,0.45)', chip: 'silver' },
+  { id: 'tele2', name: 'Tele2', accent: '#FF2E82', glow: 'rgba(255,46,130,0.48)', chip: 'silver' },
+  { id: 'yota', name: 'YOTA', accent: '#00B4F0', glow: 'rgba(0,180,240,0.48)', chip: 'silver' }
+];
+
+const CONNECT_BADGE_MAP = {
+  new_num: {
+    label: 'НОВЫЙ НОМЕР',
+    cls: 'bg-emerald-500/90 text-slate-950 border-emerald-300/70 shadow-emerald-500/30'
+  },
+  own_num: {
+    label: 'НА ВАШ НОМЕР',
+    cls: 'bg-violet-500/95 text-white border-violet-300/60 shadow-violet-500/30'
+  },
+  own_tariff: {
+    label: 'НА ВАШ ТАРИФ',
+    cls: 'bg-amber-400/95 text-slate-950 border-amber-200/70 shadow-amber-500/30'
+  },
+  both_num: {
+    label: 'НОВЫЙ / НА ВАШ НОМЕР',
+    cls: 'bg-sky-400/95 text-slate-950 border-sky-200/70 shadow-sky-500/30'
+  }
+};
+
+// =====================================================
+// 3. 24 ACTUAL TARIFFS (MTS 5, Beeline 5, MegaFon 6, Tele2 4, YOTA 4)
+// =====================================================
+const TARIFFS = [
+  // --- МТС (5) ---
+  {
+    id: 'mts-econom-m',
+    operator: 'mts',
+    name: 'М-Сеть Эконом М',
+    connectKey: 'new_num',
+    bannerMain: 'БЕЗЛИМИТ 4G',
+    bannerSub: '600 мин • Раздача Wi-Fi',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '600 мин',
+    monthly: 350,
+    price: 1690,
+    oldPrice: 2100,
+    rating: 4.9,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Сбалансированный закрытый тариф МТС с безлимитным интернетом и бесплатной раздачей по Wi-Fi по всей России.',
+    features: ['Безлимитный 4G/LTE интернет', 'Раздача на другие устройства включена', 'Быстрая саморегистрация SIM / eSIM', 'Работает по всей РФ без роуминга']
+  },
+  {
+    id: 'mts-router-max',
+    operator: 'mts',
+    name: 'М-Модем Безлимит 100',
+    connectKey: 'new_num',
+    bannerMain: 'МОДЕМ БЕЗЛИМИТ',
+    bannerSub: 'Для 4G/5G роутеров',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 550,
+    price: 2200,
+    oldPrice: null,
+    rating: 4.8,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Интернет-тариф для 4G-модемов и Wi-Fi роутеров без ограничений скорости, прошивки и блокировки торрентов.',
+    features: ['Полный безлимит трафика для роутеров', 'Не требуется смена IMEI или TTL', 'Высокий приоритет в сети LTE', 'Саморегистрация за 5 минут']
+  },
+  {
+    id: 'mts-smart-vip',
+    operator: 'mts',
+    name: 'МТС Персональный VIP',
+    connectKey: 'own_num',
+    bannerMain: '1500 МИН + ∞ ГБ',
+    bannerSub: 'Переход со своим номером',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1500 мин',
+    monthly: 490,
+    price: 2990,
+    oldPrice: 3600,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: false,
+    desc: 'Максимальный пакет минут и безлимитного интернета с подключением напрямую на ваш действующий номер МТС.',
+    features: ['Сохраняете свой привычный номер МТС', 'Безлимитный интернет 4G/LTE', 'Бесплатные входящие по всей России', 'Официальное подключение тарифа']
+  },
+  {
+    id: 'mts-discount-70',
+    operator: 'mts',
+    name: 'МТС Скидка 70% Навсегда',
+    connectKey: 'own_tariff',
+    bannerMain: 'СКИДКА −70%',
+    bannerSub: 'На ваш текущий тариф',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Ваш пакет ГБ',
+    minutes: 'Ваши минуты',
+    monthly: 210,
+    price: 1890,
+    oldPrice: 2490,
+    rating: 4.9,
+    hit: false,
+    isNew: true,
+    selfReg: false,
+    desc: 'Подключение постоянной скидки 70% на абонентскую плату прямо на ваш действующий тариф МТС без смены номера.',
+    features: ['Ваш текущий тариф и номер остаются прежними', 'Экономия до 70% каждый месяц', 'Дистанционная активация за 1–3 дня', 'Без скрытых подписок']
+  },
+  {
+    id: 'mts-ultra-2026',
+    operator: 'mts',
+    name: 'МТС Супер-Сеть 5G',
+    connectKey: 'both_num',
+    bannerMain: '5G READY 2026',
+    bannerSub: '1000 мин • Безлимит',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1000 мин',
+    monthly: 440,
+    price: 2450,
+    oldPrice: null,
+    rating: 4.8,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Обновлённая линейка 2026 года с повышенным приоритетом скорости в загруженных районах и поддержкой eSIM.',
+    features: ['Доступна новая SIM или переход со своим номером', 'Приоритетный доступ к LTE-A / 5G', '1000 минут на все сети РФ', 'Бесплатная раздача Wi-Fi']
+  },
+
+  // --- билайн (5) ---
+  {
+    id: 'bee-bezlimit-pro',
+    operator: 'beeline',
+    name: 'БИ Безлимит Pro',
+    connectKey: 'new_num',
+    bannerMain: 'РОУТЕР БЕЗЛИМИТ',
+    bannerSub: 'Без урезания скорости',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 450,
+    price: 1850,
+    oldPrice: 2300,
+    rating: 4.9,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Популярный тариф билайн для дачи, дома и офиса. Работает в любых модемах и роутерах из коробки без прошивки.',
+    features: ['Полный безлимит без шейпинга скорости', 'Работает в штатных 4G-модемах и роутерах', 'Стабильный пинг для онлайн-игр и ТВ', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'bee-smart-comfort',
+    operator: 'beeline',
+    name: 'БИ Смарт Комфорт',
+    connectKey: 'both_num',
+    bannerMain: '50 ГБ + СОЦСЕТИ',
+    bannerSub: '800 мин • 320 ₽/мес',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: '50 ГБ + ∞ соц.',
+    minutes: '800 мин',
+    monthly: 320,
+    price: 1490,
+    oldPrice: null,
+    rating: 4.7,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Выгодный ежедневный тариф с низкой абонентской платой и безлимитом на мессенджеры, видео и соцсети.',
+    features: ['Абонентская плата всего 320 ₽/мес', 'Безлимит на Telegram, VK и видео', 'Перенос неизрасходованных остатков', 'Новая SIM или переход со своим номером']
+  },
+  {
+    id: 'bee-ultra-max',
+    operator: 'beeline',
+    name: 'БИ Ультра Безлимит',
+    connectKey: 'own_num',
+    bannerMain: '2000 МИН + ∞ ГБ',
+    bannerSub: 'На ваш номер билайн',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '2000 мин',
+    monthly: 590,
+    price: 3290,
+    oldPrice: 3990,
+    rating: 4.9,
+    hit: false,
+    isNew: false,
+    selfReg: false,
+    desc: 'Премиальный корпоративный тариф с полным безлимитом трафика и 2000 минутами на любые номера России.',
+    features: ['Подключение на ваш текущий номер билайн', '2000 минут по всей стране', 'Полный безлимит 4G/LTE с раздачей', 'Поддержка eSIM']
+  },
+  {
+    id: 'bee-boost-tariff',
+    operator: 'beeline',
+    name: 'БИ Опция Безлимит + −50%',
+    connectKey: 'own_tariff',
+    bannerMain: '∞ ГБ + СКИДКА',
+    bannerSub: 'Улучшение вашего тарифа',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: 'Ваш пакет мин',
+    monthly: 280,
+    price: 1790,
+    oldPrice: 2290,
+    rating: 4.8,
+    hit: true,
+    isNew: true,
+    selfReg: false,
+    desc: 'Активация безлимитного интернета и 50% скидки на абонентскую плату прямо на ваш действующий тариф билайн.',
+    features: ['Сохраняете ваш текущий тарифный план', 'Добавляется опция безлимитного 4G', 'Скидка 50% на ежемесячную оплату', 'Подключение без визита в салон']
+  },
+  {
+    id: 'bee-home-500',
+    operator: 'beeline',
+    name: 'БИ Модем Турбо 2026',
+    connectKey: 'new_num',
+    bannerMain: 'ТУРБО 4G+ LTE',
+    bannerSub: 'Приоритет для роутера',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 520,
+    price: 2150,
+    oldPrice: null,
+    rating: 4.8,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Новый модемный тариф 2026 года с приоритетом агрегации частот LTE-A для загородного дома и стриминга 4K.',
+    features: ['Агрегация частот LTE Cat.6–Cat.16', 'Без ограничений объёма и скорости', 'Подходит для любых Wi-Fi роутеров', 'Быстрая активация новой SIM']
+  },
+
+  // --- МегаФон (6) ---
+  {
+    id: 'mega-online-max',
+    operator: 'megafon',
+    name: 'ОНЛАЙН+ Макс',
+    connectKey: 'new_num',
+    bannerMain: 'LTE-A MAX ∞ ГБ',
+    bannerSub: 'Флагман для роутеров',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 600,
+    price: 2490,
+    oldPrice: 2990,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Флагманский интернет-тариф МегаФон на максимальных скоростях LTE Advanced для 4G/5G роутеров и модемов.',
+    features: ['Максимальная скорость МегаФон LTE-A', 'Без ограничений трафика, раздачи и торрентов', 'Работает в любых 4G-роутерах без прошивки', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'mega-online-smart',
+    operator: 'megafon',
+    name: 'ОНЛАЙН+ Смарт',
+    connectKey: 'both_num',
+    bannerMain: '1000 МИН + ∞ ГБ',
+    bannerSub: 'Новый или ваш номер',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1000 мин',
+    monthly: 420,
+    price: 2150,
+    oldPrice: null,
+    rating: 4.9,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Универсальный тариф для смартфона с безлимитным интернетом и пакетом 1000 минут по всей России.',
+    features: ['Безлимитный интернет по всей РФ', 'Бесплатная раздача Wi-Fi включена', 'Звонки на МегаФон не тратят пакет', 'Новая SIM, eSIM или переход со своим номером']
+  },
+  {
+    id: 'mega-start-300',
+    operator: 'megafon',
+    name: 'МегаСтарт 300',
+    connectKey: 'new_num',
+    bannerMain: '60 ГБ • 290 ₽',
+    bannerSub: 'Экономный выбор',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: '60 ГБ',
+    minutes: '500 мин',
+    monthly: 290,
+    price: 1200,
+    oldPrice: 1500,
+    rating: 4.7,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Бюджетное закрытое решение от МегаФон с комфортным пакетом гигабайт и звонков всего за 290 ₽ в месяц.',
+    features: ['Всего 290 ₽ ежемесячная плата', '60 ГБ скоростного интернета', '500 минут по всей России', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'mega-personal-own',
+    operator: 'megafon',
+    name: 'МегаФон Личный VIP',
+    connectKey: 'own_num',
+    bannerMain: '2000 МИН + 5G',
+    bannerSub: 'На ваш действующий номер',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '2000 мин',
+    monthly: 550,
+    price: 3390,
+    oldPrice: 4100,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: false,
+    desc: 'Закрытый непубличный тариф на ваш действующий номер МегаФон с максимальной скоростью сети и раздачей.',
+    features: ['Подключается на ваш номер МегаФон', 'Приоритет скорости Pre-5G', '2000 минут на все сети РФ', 'Безлимит на раздачу Wi-Fi']
+  },
+  {
+    id: 'mega-upgrade-tariff',
+    operator: 'megafon',
+    name: 'МегаФон Прокачка Тарифа',
+    connectKey: 'own_tariff',
+    bannerMain: 'БЕЗЛИМИТ + −60%',
+    bannerSub: 'Прямо на ваш тариф',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: 'Ваши минуты',
+    monthly: 260,
+    price: 1950,
+    oldPrice: 2500,
+    rating: 4.9,
+    hit: true,
+    isNew: true,
+    selfReg: false,
+    desc: 'Подключение постоянной скидки до 60% и безлимитного интернета на ваш текущий тариф МегаФон без смены плана.',
+    features: ['Ваш текущий тариф сохраняется полностью', 'Скидка до 60% бессрочно', 'Подключение безлимитного трафика', 'Дистанционная активация']
+  },
+  {
+    id: 'mega-modem-pro-2026',
+    operator: 'megafon',
+    name: 'МегаРоутер Профи 2026',
+    connectKey: 'new_num',
+    bannerMain: '1 ТБ / БЕЗЛИМИТ',
+    bannerSub: 'Стабильный канал 24/7',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 690,
+    price: 2790,
+    oldPrice: null,
+    rating: 4.9,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Специализированная SIM-карта для интенсивной работы в роутерах, видеонаблюдения и загородных сетей.',
+    features: ['Выделенный приоритет на базовой станции', 'Без ночных и дневных ограничений', 'Поддержка всех 4G/5G роутеров', 'Стабильная работа VPN и стриминга']
+  },
+
+  // --- Tele2 (4) ---
+  {
+    id: 't2-black-unlim',
+    operator: 'tele2',
+    name: 'Т2 Блэк Безлимит',
+    connectKey: 'both_num',
+    bannerMain: 'BLACK БЕЗЛИМИТ',
+    bannerSub: '800 мин • Вечные остатки',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '800 мин',
+    monthly: 380,
+    price: 1990,
+    oldPrice: 2450,
+    rating: 4.8,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Непубличный тариф Tele2 с полным безлимитом трафика, вечным переносом минут и бесплатной раздачей.',
+    features: ['Безлимитный интернет 4G+', 'Остатки минут не сгорают', 'Раздача интернета без доплат', 'Новая SIM или на ваш номер']
+  },
+  {
+    id: 't2-router-300',
+    operator: 'tele2',
+    name: 'Т2 Модем Профи',
+    connectKey: 'new_num',
+    bannerMain: '300 ГБ + НОЧЬ ∞',
+    bannerSub: 'Для 4G модемов и роутеров',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: '300 ГБ + ночь ∞',
+    minutes: 'Только сеть',
+    monthly: 490,
+    price: 1750,
+    oldPrice: null,
+    rating: 4.7,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Надёжный тариф для роутеров в загородный дом с большим объёмом дневного трафика и ночным безлимитом.',
+    features: ['300 ГБ днём + полный безлимит ночью', 'Для любых 4G-модемов и роутеров', 'Удобный контроль в личном кабинете', 'Саморегистрация']
+  },
+  {
+    id: 't2-max-vip',
+    operator: 'tele2',
+    name: 'Т2 Максимум 2500',
+    connectKey: 'own_num',
+    bannerMain: '2500 МИН + ∞ ГБ',
+    bannerSub: 'На ваш номер Tele2',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '2500 мин',
+    monthly: 650,
+    price: 3490,
+    oldPrice: 4200,
+    rating: 4.9,
+    hit: false,
+    isNew: false,
+    selfReg: false,
+    desc: 'Тариф для активных звонков и максимального трафика без ограничений с переходом на ваш номер Tele2.',
+    features: ['2500 минут на все номера РФ', 'Безлимитный интернет и раздача', 'Подключается на ваш номер Tele2', 'Поддержка eSIM']
+  },
+  {
+    id: 't2-discount-own',
+    operator: 'tele2',
+    name: 'Т2 Скидка 50% + Гиги',
+    connectKey: 'own_tariff',
+    bannerMain: 'СКИДКА −50%',
+    bannerSub: 'Прямо на ваш тариф t2',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: '+50 ГБ каждый мес',
+    minutes: 'Ваши минуты',
+    monthly: 240,
+    price: 1650,
+    oldPrice: null,
+    rating: 4.8,
+    hit: false,
+    isNew: true,
+    selfReg: false,
+    desc: 'Подключение бессрочной скидки 50% и дополнительного пакета трафика на ваш действующий тариф Tele2.',
+    features: ['Сохраняете ваш тариф и накопленные остатки', 'Скидка 50% на абонентскую плату', 'Дополнительные +50 ГБ ежемесячно', 'Без замены SIM-карты']
+  },
+
+  // --- YOTA (4) ---
+  {
+    id: 'yota-router-max',
+    operator: 'yota',
+    name: 'YOTA Роутер Безлимит',
+    connectKey: 'new_num',
+    bannerMain: 'РОУТЕР БЕЗЛИМИТ',
+    bannerSub: 'Вышки МегаФон • LTE Max',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 500,
+    price: 2100,
+    oldPrice: 2590,
+    rating: 4.9,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Легендарный безлимитный интернет YOTA для модемов и Wi-Fi роутеров на инфраструктуре вышек МегаФон.',
+    features: ['Полный безлимит на максимальной скорости', 'Широкое покрытие по всей России', 'Работает в любом 4G-роутере без прошивки', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'yota-smart-350',
+    operator: 'yota',
+    name: 'YOTA Смарт Безлимит',
+    connectKey: 'both_num',
+    bannerMain: '∞ ГБ • 350 ₽/МЕС',
+    bannerSub: '500 мин • Безлимит SMS',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '500 мин',
+    monthly: 350,
+    price: 1650,
+    oldPrice: null,
+    rating: 4.8,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Чистый тариф без навязанных услуг: безлимитный интернет, 500 минут, безлимитные SMS и раздача Wi-Fi.',
+    features: ['Абонентская плата 350 ₽/мес', 'Безлимитный 4G/LTE интернет и SMS', 'Никаких скрытых подписок и списаний', 'Новая SIM или переход со своим номером']
+  },
+  {
+    id: 'yota-discount-own',
+    operator: 'yota',
+    name: 'YOTA Скидка 50% Навсегда',
+    connectKey: 'own_tariff',
+    bannerMain: 'СКИДКА −50%',
+    bannerSub: 'На ваш текущий тариф YOTA',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Ваш пакет ГБ',
+    minutes: 'Ваши минуты',
+    monthly: 225,
+    price: 1590,
+    oldPrice: 1990,
+    rating: 4.9,
+    hit: false,
+    isNew: true,
+    selfReg: false,
+    desc: 'Бессрочная скидка 50% на абонентскую плату для вашего действующего конструктора тарифа YOTA без замены SIM.',
+    features: ['Ваш номер и конструктор тарифа сохраняются', 'Скидка 50% каждый месяц навсегда', 'Дистанционная активация за 1–2 дня', 'Без скрытых условий']
+  },
+  {
+    id: 'yota-business-ultra',
+    operator: 'yota',
+    name: 'YOTA Ультра Бизнес',
+    connectKey: 'new_num',
+    bannerMain: 'ПРИОРИТЕТ 24/7',
+    bannerSub: 'Для LTE Cat.6–Cat.16',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит (приор.)',
+    minutes: 'Только сеть',
+    monthly: 790,
+    price: 4290,
+    oldPrice: 4900,
+    rating: 5.0,
+    hit: false,
+    isNew: true,
+    selfReg: false,
+    desc: 'Выделенный приоритет на базовой станции и максимальная стабильность канала для удалённой работы и стриминга.',
+    features: ['Высокий приоритет в загруженных сетях', 'Полный безлимит 24/7 без шейпинга', 'Идеально для LTE Cat.6–Cat.16 роутеров', 'Стабильный отклик для видеозвонков']
+  }
+];
+
+const DEFAULT_REVIEWS = [
+  { name: 'Алексей К.', op: 'МегаФон', stars: 5, date: '26.11.2026', text: 'Взял ОНЛАЙН+ Макс в загородный 4G роутер. Скорость стабильно 90–115 Мбит/с, саморегистрация прошла за 5 минут.' },
+  { name: 'Дмитрий В.', op: 'билайн', stars: 5, date: '22.11.2026', text: 'Подключил БИ Безлимит Pro — работает из коробки в модеме без каких-либо танцев с прошивкой. Торренты и 4K ТВ тянет отлично.' },
+  { name: 'Марина С.', op: 'МТС', stars: 5, date: '19.11.2026', text: 'Подключила скидку 70% прямо на свой тариф МТС — номер остался прежним, а платить стала в три раза меньше!' }
+];
+
+const FAQ_ITEMS = [
+  {
+    q: 'В чём разница между «Новый номер», «На ваш номер» и «На ваш тариф»?',
+    a: '«Новый номер» — выдаётся новая SIM-карта или eSIM с выбранным тарифом. «На ваш номер» — вы сохраняете свой номер, а тарифный план меняется на закрытый. «На ваш тариф» — ваш текущий тариф и номер остаются без изменений, но к ним подключается постоянная скидка или безлимитный интернет.'
+  },
+  {
+    q: 'Будут ли модемные тарифы работать в обычном 4G-роутере без смены IMEI?',
+    a: 'Да, все тарифы из категории «Роутер и модем» официально предназначены для маршрутизаторов и модемов — модификация прошивки или фиксация TTL не требуется.'
+  },
+  {
+    q: 'Как быстро активируется подключение после создания заявки?',
+    a: 'Тарифы с саморегистрацией активируются за 5–15 минут. Переход со своим номером или подключение скидки на ваш текущий тариф обычно занимает от 1 до 3 рабочих дней.'
+  },
+  {
+    q: 'Сохраняются ли условия и абонентская плата на постоянной основе?',
+    a: 'Да, закрытые корпоративные и персональные предложения подключаются бессрочно на весь срок использования номера при своевременном пополнении баланса.'
+  }
+];
+
+// =====================================================
+// 4. STATE
+// =====================================================
+let state = {
+  operator: 'all',
+  device: 'all',
+  format: 'all',
+  cart: SafeStorage.get('metarif_cart_v3', []),
+  reviews: SafeStorage.get('metarif_reviews_v3', DEFAULT_REVIEWS),
+  connectType: 'Новый номер'
+};
+
+// =====================================================
+// 5. SVG CHIP & BRANDED SIM GENERATORS
+// =====================================================
+function simChipSVG(type, compact = false) {
+  const w = compact ? 13 : 20;
+  const h = compact ? 10 : 16;
+  const gradId = `chip_${type}_${compact ? 's' : 'm'}_${Math.random().toString(36).slice(2,6)}`;
+  const c1 = type === 'gold' ? '#FDE68A' : '#F1F5F9';
+  const c2 = type === 'gold' ? '#D97706' : '#94A3B8';
+  const stroke = type === 'gold' ? '#78350F' : '#334155';
+  return `
+    <svg width="${w}" height="${h}" viewBox="0 0 24 18" class="shrink-0 drop-shadow">
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+      </defs>
+      <rect x="0.7" y="0.7" width="22.6" height="16.6" rx="3" fill="url(#${gradId})" stroke="${stroke}" stroke-width="0.9"/>
+      <path d="M8 1v16M16 1v16M1 6.5h7M16 6.5h7M1 11.5h7M16 11.5h7M8 9h8" stroke="${stroke}" stroke-width="0.85" opacity="0.75"/>
+    </svg>`;
+}
+
+function getOperatorArt(opId, isMini = false) {
+  if (opId === 'all') {
+    if (isMini) {
+      return `
+        <div class="flex items-center gap-0.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E30611]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FFCC00]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#00B956]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FF2E82]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#00B4F0]"></span>
+        </div>`;
+    }
+    return `
+      <div class="absolute inset-0 opacity-30 pointer-events-none" style="background: radial-gradient(circle at 80% 20%, rgba(56,189,248,0.6), transparent 55%), radial-gradient(circle at 20% 90%, rgba(168,85,247,0.45), transparent 55%);"></div>
+      <div class="relative z-10 flex items-center justify-between w-full h-full px-2.5 py-1.5">
+        <div class="flex flex-col justify-between h-full">
+          <div class="flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E30611]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#FFCC00]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#00B956]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#FF2E82]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#00B4F0]"></span>
+          </div>
+          <div class="text-[11px] font-black tracking-tight text-white leading-none">ВСЕ СЕТИ</div>
+        </div>
+        <div class="flex flex-col items-end justify-between h-full pr-1">
+          <span class="text-[8px] font-bold text-cyan-300/90 tracking-wider">5G</span>
+          ${simChipSVG('gold')}
+        </div>
+      </div>`;
+  }
+
+  if (opId === 'mts') {
+    if (isMini) {
+      return `
+        <div class="w-full h-full skin-mts relative flex items-center justify-between px-1.5">
+          <div class="bg-white text-[#E30611] font-black text-[7px] leading-none px-1 py-0.5 rounded-[2px]">МТС</div>
+          ${simChipSVG('gold', true)}
+        </div>`;
+    }
+    return `
+      <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 180 62" preserveAspectRatio="none">
+        <path d="M-10 50 Q 60 10, 140 42 T 195 18" stroke="#fff" stroke-width="1.2" fill="none"/>
+        <path d="M-10 60 Q 75 25, 160 52" stroke="#fff" stroke-width="0.9" fill="none"/>
+      </svg>
+      <div class="relative z-10 flex items-center justify-between w-full h-full px-2.5 py-1.5">
+        <div class="flex flex-col justify-between h-full">
+          <div class="inline-flex items-center justify-center bg-white text-[#E30611] font-black text-[10px] tracking-tighter px-1.5 py-0.5 rounded-[4px] shadow-sm w-fit leading-none">МТС</div>
+          <span class="text-[8px] font-bold text-white/80 tracking-wider">LTE+ SIM</span>
+        </div>
+        <div class="flex flex-col items-end justify-between h-full pr-1">
+          <span class="text-[8px] font-bold text-white/75">4G</span>
+          ${simChipSVG('gold')}
+        </div>
+      </div>`;
+  }
+
+  if (opId === 'beeline') {
+    if (isMini) {
+      return `
+        <div class="w-full h-full skin-beeline relative flex items-center justify-between px-1.5">
+          <svg width="13" height="13" viewBox="0 0 24 24" class="shrink-0">
+            <circle cx="12" cy="12" r="11" fill="#FFCC00" stroke="#111" stroke-width="2"/>
+            <path d="M3 8h18M2 12h20M3 16h18" stroke="#111" stroke-width="2.5"/>
+          </svg>
+          ${simChipSVG('gold', true)}
+        </div>`;
+    }
+    return `
+      <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-black/40 pointer-events-none"></div>
+      <div class="relative z-10 flex items-center justify-between w-full h-full px-2.5 py-1.5">
+        <div class="flex flex-col justify-between h-full">
+          <div class="flex items-center gap-1.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="shrink-0 drop-shadow">
+              <circle cx="12" cy="12" r="10.5" fill="#FFCC00" stroke="#111" stroke-width="1.5"/>
+              <path d="M2.8 8.5h18.4M2 12.2h20M3.2 15.8h17.6" stroke="#111" stroke-width="2.3"/>
+            </svg>
+            <span class="text-[11px] font-black text-white drop-shadow leading-none">билайн</span>
+          </div>
+          <span class="text-[8px] font-bold text-[#FFCC00] tracking-wider drop-shadow">4G/LTE</span>
+        </div>
+        <div class="flex flex-col items-end justify-between h-full pr-1">
+          <span class="text-[8px] font-bold text-white/90 bg-black/50 px-1 rounded">SIM</span>
+          ${simChipSVG('gold')}
+        </div>
+      </div>`;
+  }
+
+  if (opId === 'megafon') {
+    if (isMini) {
+      return `
+        <div class="w-full h-full skin-megafon relative flex items-center justify-between px-1.5">
+          <div class="absolute -right-2 -top-2 w-7 h-7 rounded-full bg-[#731982]"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" class="relative z-10">
+            <circle cx="12" cy="12" r="10" fill="#fff"/>
+            <circle cx="8.5" cy="13" r="2" fill="#00B956"/>
+            <circle cx="12" cy="9.5" r="2.2" fill="#731982"/>
+            <circle cx="15.5" cy="13" r="2" fill="#00B956"/>
+          </svg>
+          <div class="relative z-10">${simChipSVG('silver', true)}</div>
+        </div>`;
+    }
+    return `
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 180 62" preserveAspectRatio="none">
+        <path d="M115 0 L180 0 L180 62 L92 62 Q 112 30, 115 0 Z" fill="#731982" opacity="0.92"/>
+      </svg>
+      <div class="relative z-10 flex items-center justify-between w-full h-full px-2.5 py-1.5">
+        <div class="flex flex-col justify-between h-full">
+          <div class="flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" class="shrink-0">
+              <circle cx="12" cy="12" r="11" fill="#ffffff"/>
+              <circle cx="8.2" cy="13.5" r="2.1" fill="#00B956"/>
+              <circle cx="12" cy="9.2" r="2.4" fill="#731982"/>
+              <circle cx="15.8" cy="13.5" r="2.1" fill="#00B956"/>
+            </svg>
+            <span class="text-[10.5px] font-black text-white tracking-tight leading-none">МегаФон</span>
+          </div>
+          <span class="text-[8px] font-bold text-emerald-100/90 tracking-wider">5G READY</span>
+        </div>
+        <div class="flex flex-col items-end justify-between h-full pr-1">
+          <span class="text-[8px] font-bold text-purple-200">LTE-A</span>
+          ${simChipSVG('silver')}
+        </div>
+      </div>`;
+  }
+
+  if (opId === 'tele2') {
+    if (isMini) {
+      return `
+        <div class="w-full h-full skin-tele2 relative flex items-center justify-between px-1.5 border border-slate-700/60">
+          <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF2E82]"></div>
+          <span class="text-[8px] font-black text-white tracking-tighter">t2</span>
+          ${simChipSVG('silver', true)}
+        </div>`;
+    }
+    return `
+      <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 180 62" preserveAspectRatio="none">
+        <line x1="80" y1="62" x2="122" y2="0" stroke="#FF2E82" stroke-width="2.5"/>
+        <line x1="94" y1="62" x2="136" y2="0" stroke="#ffffff" stroke-width="1"/>
+      </svg>
+      <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#FF2E82] to-pink-400"></div>
+      <div class="relative z-10 flex items-center justify-between w-full h-full px-2.5 py-1.5">
+        <div class="flex flex-col justify-between h-full">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[12px] font-black tracking-tight text-white leading-none">TELE2</span>
+            <span class="text-[8px] font-black px-1 py-0.5 rounded bg-[#FF2E82] text-white leading-none">t2</span>
+          </div>
+          <span class="text-[8px] font-bold text-slate-400 tracking-wider">4G+ BLACK</span>
+        </div>
+        <div class="flex flex-col items-end justify-between h-full pr-1">
+          <span class="text-[8px] font-bold text-[#FF2E82]">LTE</span>
+          ${simChipSVG('silver')}
+        </div>
+      </div>`;
+  }
+
+  if (opId === 'yota') {
+    if (isMini) {
+      return `
+        <div class="w-full h-full skin-yota relative flex items-center justify-between px-1.5">
+          <svg width="12" height="12" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="12" cy="8.5" r="2.2" fill="#fff"/>
+            <path d="M7.5 16.5c1-2.5 8-2.5 9 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          ${simChipSVG('silver', true)}
+        </div>`;
+    }
+    return `
+      <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 180 62" preserveAspectRatio="none">
+        <circle cx="145" cy="52" r="34" stroke="#fff" stroke-width="1.2" fill="none"/>
+        <circle cx="145" cy="52" r="22" stroke="#fff" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="relative z-10 flex items-center justify-between w-full h-full px-2.5 py-1.5">
+        <div class="flex flex-col justify-between h-full">
+          <div class="flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" class="shrink-0">
+              <circle cx="12" cy="12" r="10.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+              <circle cx="12" cy="8.2" r="2.1" fill="#fff"/>
+              <path d="M7.5 16.2c1.2-2.6 7.8-2.6 9 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="text-[11px] font-black tracking-wider text-white leading-none">YOTA</span>
+          </div>
+          <span class="text-[8px] font-bold text-sky-100/90 tracking-wider">LTE MAX</span>
+        </div>
+        <div class="flex flex-col items-end justify-between h-full pr-1">
+          <span class="text-[8px] font-bold text-white/85">4G</span>
+          ${simChipSVG('silver')}
+        </div>
+      </div>`;
+  }
+  return '';
+}
+
+function renderMiniSim(opId) {
+  return `<div class="mini-sim">${getOperatorArt(opId, true)}</div>`;
+}
+
+// =====================================================
+// 6. GRAPHIC PHOTO-BANNER GENERATOR (132px)
+// =====================================================
+function renderTariffBanner(t, tall = false) {
+  const op = OPERATORS.find(o => o.id === t.operator);
+  const cBadge = CONNECT_BADGE_MAP[t.connectKey];
+  const discountPct = t.oldPrice ? Math.round((1 - t.price / t.oldPrice) * 100) : 0;
+
+  return `
+    <div class="banner-${t.operator} relative ${tall ? 'h-[144px] rounded-2xl mb-4' : 'h-[132px]'} w-full overflow-hidden p-3.5 flex flex-col justify-between select-none">
+      <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 360 132" preserveAspectRatio="none">
+        <circle cx="315" cy="24" r="72" fill="none" stroke="#fff" stroke-width="1"/>
+        <circle cx="315" cy="24" r="46" fill="none" stroke="#fff" stroke-width="0.8"/>
+        <path d="M0 112 Q 95 66, 210 98 T 360 58" fill="none" stroke="#fff" stroke-width="1.1"/>
+      </svg>
+
+      <div class="relative z-10 flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2">
+          ${renderMiniSim(t.operator)}
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/45 text-white/90 backdrop-blur-sm border border-white/10">
+            ${op.name}
+          </span>
+        </div>
+        <div class="flex flex-wrap justify-end gap-1">
+          ${discountPct > 0 ? `<span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[9.5px] font-black tracking-wide shadow">РАСПРОДАЖА −${discountPct}%</span>` : ''}
+          ${t.hit ? `<span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[9.5px] font-black tracking-wide shadow">ХИТ</span>` : ''}
+          ${t.isNew ? `<span class="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[9.5px] font-black tracking-wide shadow">НОВИНКА 2026</span>` : ''}
+        </div>
+      </div>
+
+      <div class="relative z-10 flex items-end justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-lg sm:text-xl font-black tracking-tight text-white leading-none drop-shadow">${t.bannerMain}</div>
+          <div class="text-[11px] font-medium text-white/80 mt-1 truncate">${t.bannerSub}</div>
+        </div>
+        <span class="shrink-0 px-2.5 py-1 rounded-lg text-[9.5px] font-black uppercase tracking-wider border shadow-lg ${cBadge.cls}">
+          ${cBadge.label}
+        </span>
+      </div>
+    </div>`;
+}
+
+// =====================================================
+// 7. RENDER COMPACT 62PX NANO-SIM FILTER BAR
+// =====================================================
+function renderSimFilterBar() {
+  const bar = document.getElementById('simFilterBar');
+  const isAll = state.operator === 'all';
+  bar.innerHTML = OPERATORS.map(op => {
+    const count = op.id === 'all'
+      ? TARIFFS.length
+      : TARIFFS.filter(t => t.operator === op.id).length;
+    const active = state.operator === op.id;
+    const dimmed = !isAll && !active;
+
+    return `
+      <div onclick="setOperator('${op.id}')" class="nano-sim-wrap ${active ? 'active' : ''} ${dimmed ? 'dimmed' : ''}"
+           style="${active ? `filter: drop-shadow(0 0 10px ${op.glow});` : ''}">
+        <div class="nano-sim skin-${op.id}">
+          ${getOperatorArt(op.id, false)}
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 200 62" preserveAspectRatio="none">
+            <polygon points="1,1 187,1 199,13 199,61 1,61"
+              fill="none"
+              stroke="${active ? '#FFFFFF' : 'rgba(255,255,255,0.28)'}"
+              stroke-width="${active ? '2.4' : '1.1'}"/>
+          </svg>
+        </div>
+        <div class="absolute -top-1.5 -right-1.5 z-20 flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold shadow-md border ${active ? 'bg-white text-slate-950 border-white' : 'bg-slate-900 text-slate-200 border-slate-700'}">
+          ${active ? '<span>✓</span>' : ''}
+          <span>${count}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function setOperator(opId) {
+  state.operator = opId;
+  renderSimFilterBar();
+  renderCatalog();
+}
+
+function setDeviceFilter(dev) {
+  state.device = dev;
+  updateFilterButtons();
+  renderCatalog();
+}
+
+function setFormatFilter(fmt) {
+  state.format = fmt;
+  updateFilterButtons();
+  renderCatalog();
+}
+
+function updateFilterButtons() {
+  document.querySelectorAll('.device-btn').forEach(btn => {
+    const active = btn.dataset.device === state.device;
+    btn.className = `device-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+      active ? 'bg-cyan-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
+    }`;
+  });
+  document.querySelectorAll('.fmt-btn').forEach(btn => {
+    const active = btn.dataset.fmt === state.format;
+    btn.className = `fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+      active
+        ? 'bg-violet-500/25 border-violet-400 text-violet-200'
+        : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
+    }`;
+  });
+}
+
+function resetFilters() {
+  state.operator = 'all';
+  state.device = 'all';
+  state.format = 'all';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('sortSelect').value = 'hits';
+  renderSimFilterBar();
+  updateFilterButtons();
+  renderCatalog();
+}
+
+// =====================================================
+// 8. RENDER CATALOG
+// =====================================================
+function renderCatalog() {
+  const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+
+  const hasFilters = state.operator !== 'all' || state.device !== 'all' || state.format !== 'all' || query.length > 0;
+  document.getElementById('resetAllFilters').classList.toggle('hidden', !hasFilters);
+
+  let list = TARIFFS.filter(t => {
+    if (state.operator !== 'all' && t.operator !== state.operator) return false;
+    if (state.device !== 'all' && t.device !== state.device) return false;
+    if (state.format === 'new' && t.connectKey !== 'new_num' && t.connectKey !== 'both_num') return false;
+    if (state.format === 'own_num' && t.connectKey !== 'own_num' && t.connectKey !== 'both_num') return false;
+    if (state.format === 'own_tariff' && t.connectKey !== 'own_tariff') return false;
+    if (query) {
+      const opName = OPERATORS.find(o => o.id === t.operator)?.name || '';
+      const cLabel = CONNECT_BADGE_MAP[t.connectKey].label;
+      const hay = `${t.name} ${opName} ${t.internet} ${t.deviceLabel} ${cLabel} ${t.desc} ${t.bannerMain}`.toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+
+  if (sort === 'hits') list.sort((a, b) => (b.hit - a.hit) || (b.rating - a.rating));
+  if (sort === 'sale') list.sort((a, b) => ((b.oldPrice ? 1 : 0) - (a.oldPrice ? 1 : 0)) || (a.price - b.price));
+  if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+  if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+  if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+  document.getElementById('catalogCount').textContent = `Найдено тарифов: ${list.length}`;
+
+  const grid = document.getElementById('tariffGrid');
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="col-span-full glass rounded-2xl p-10 text-center">
+        <div class="text-slate-300 font-bold text-base">По вашему запросу тарифов не найдено</div>
+        <p class="text-xs text-slate-500 mt-1">Попробуйте изменить оператора, формат подключения или очистить поиск</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">Показать все тарифы</button>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(t => {
+    const inCart = state.cart.some(i => i.id === t.id);
+    return `
+      <article class="tariff-card glass rounded-2xl overflow-hidden flex flex-col justify-between hover:border-slate-600/90 group animate-in">
+        <div>
+          ${renderTariffBanner(t, false)}
+
+          <div class="p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-base font-extrabold text-white leading-snug">${t.name}</h3>
+              <span class="text-xs font-bold text-amber-400 shrink-0">★ ${t.rating.toFixed(1)}</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-3">
+              <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">Интернет</div>
+                <div class="text-xs font-extrabold text-white mt-0.5 truncate" title="${t.internet}">${t.internet}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">Звонки</div>
+                <div class="text-xs font-extrabold text-white mt-0.5 truncate">${t.minutes}</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2.5 py-2">
+                <div class="text-[10px] text-slate-400">Абонплата</div>
+                <div class="text-xs font-extrabold text-emerald-400 mt-0.5">${t.monthly} ₽/мес</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-[10px] font-semibold text-slate-300">${t.deviceLabel}</span>
+              ${t.selfReg ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[10px] font-semibold">Саморегистрация</span>' : ''}
+            </div>
+
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${t.desc}</p>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] text-slate-500 uppercase font-semibold">Подключение</div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-lg font-black text-white">${t.price.toLocaleString('ru-RU')} ₽</span>
+              ${t.oldPrice ? `<span class="text-xs font-semibold text-slate-500 line-through">${t.oldPrice.toLocaleString('ru-RU')} ₽</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openDetailModal('${t.id}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+              Подробнее
+            </button>
+            <button onclick="addToCart('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+              inCart
+                ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30'
+                : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
+            }">
+              ${inCart ? 'В корзине ✓' : 'В корзину'}
+            </button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+// =====================================================
+// 9. DETAIL MODAL
+// =====================================================
+function openDetailModal(id) {
+  const t = TARIFFS.find(x => x.id === id);
+  if (!t) return;
+  const op = OPERATORS.find(o => o.id === t.operator);
+  document.getElementById('detailModalBody').innerHTML = `
+    ${renderTariffBanner(t, true)}
+    <div class="mb-3">
+      <div class="text-xs font-bold uppercase tracking-wider" style="color:${op.accent}">${op.name} • ${t.deviceLabel}</div>
+      <h3 class="text-xl font-extrabold text-white">${t.name}</h3>
+    </div>
+    <p class="text-sm text-slate-300 leading-relaxed mb-4">${t.desc}</p>
+    <div class="grid grid-cols-3 gap-2.5 mb-4">
+      <div class="rounded-xl bg-slate-900 p-3 border border-slate-800">
+        <div class="text-[10px] text-slate-400">Интернет</div>
+        <div class="text-sm font-bold text-white mt-0.5">${t.internet}</div>
+      </div>
+      <div class="rounded-xl bg-slate-900 p-3 border border-slate-800">
+        <div class="text-[10px] text-slate-400">Звонки</div>
+        <div class="text-sm font-bold text-white mt-0.5">${t.minutes}</div>
+      </div>
+      <div class="rounded-xl bg-slate-900 p-3 border border-slate-800">
+        <div class="text-[10px] text-slate-400">Абонплата</div>
+        <div class="text-sm font-bold text-emerald-400 mt-0.5">${t.monthly} ₽/мес</div>
+      </div>
+    </div>
+    <div class="mb-5">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Преимущества и условия</div>
+      <ul class="space-y-1.5">
+        ${t.features.map(f => `<li class="flex items-center gap-2 text-xs text-slate-300"><span class="text-emerald-400">✓</span>${f}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+      <div>
+        <div class="text-[10px] text-slate-400 uppercase font-semibold">Стоимость подключения</div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl font-black text-white">${t.price.toLocaleString('ru-RU')} ₽</span>
+          ${t.oldPrice ? `<span class="text-sm font-semibold text-slate-500 line-through">${t.oldPrice.toLocaleString('ru-RU')} ₽</span>` : ''}
+        </div>
+      </div>
+      <button onclick="addToCart('${t.id}'); closeDetailModal(); toggleCart(true);" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm transition">
+        Оформить тариф
+      </button>
+    </div>`;
+  const modal = document.getElementById('detailModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeDetailModal() {
+  const modal = document.getElementById('detailModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+// =====================================================
+// 10. DEF-CODE OPERATOR CHECKER
+// =====================================================
+const DEF_MAP = {
+  mts: [910,911,912,913,914,915,916,917,918,919,980,981,982,983,984,985,986,987,988,989],
+  beeline: [903,905,906,909,960,961,962,963,964,965,966,967,968,969],
+  megafon: [920,921,922,923,924,925,926,927,928,929,930,931,932,933,934,936,937,938,939],
+  tele2: [900,901,902,904,908,950,951,952,953,958,977,991,992,993,994,995],
+  yota: [999,996]
+};
+
+document.getElementById('phoneCheckInput').addEventListener('input', function(e) {
+  let d = e.target.value.replace(/\D/g, '');
+  if (d.startsWith('8')) d = '7' + d.slice(1);
+  if (d.length > 0 && !d.startsWith('7')) d = '7' + d;
+  d = d.slice(0, 11);
+  let res = '';
+  if (d.length > 0) res = '+7';
+  if (d.length > 1) res += ' (' + d.slice(1, 4);
+  if (d.length >= 4) res += ') ' + d.slice(4, 7);
+  if (d.length >= 7) res += '-' + d.slice(7, 9);
+  if (d.length >= 9) res += '-' + d.slice(9, 11);
+  e.target.value = res;
+});
+
+function checkDefOperator() {
+  const raw = document.getElementById('phoneCheckInput').value.replace(/\D/g, '');
+  const box = document.getElementById('defResult');
+  box.classList.remove('hidden');
+
+  if (raw.length < 4) {
+    box.innerHTML = `<div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">Введите минимум код оператора (например, +7 (926) ...)</div>`;
+    return;
+  }
+  const def = parseInt(raw.slice(1, 4), 10);
+  let foundOp = null;
+  for (const [opId, codes] of Object.entries(DEF_MAP)) {
+    if (codes.includes(def)) { foundOp = opId; break; }
+  }
+
+  if (!foundOp) {
+    box.innerHTML = `<div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200">DEF-код <b>${def}</b> относится к региональному или виртуальному оператору. Вы можете выбрать тариф с новым номером любого оператора из каталога.</div>`;
+    return;
+  }
+
+  const op = OPERATORS.find(o => o.id === foundOp);
+  box.innerHTML = `
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in">
+      <div class="flex items-center gap-3">
+        ${renderMiniSim(foundOp)}
+        <div>
+          <div class="text-sm font-bold text-white">Базовый оператор: <span style="color:${op.accent}">${op.name}</span> (DEF ${def})</div>
+          <div class="text-[11px] text-slate-400">Если номер переносился по MNP, фактический оператор может отличаться.</div>
+        </div>
+      </div>
+      <button onclick="selectFromChecker('${foundOp}')" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition shrink-0">
+        Показать тарифы ${op.name}
+      </button>
+    </div>`;
+}
+
+function selectFromChecker(opId) {
+  setOperator(opId);
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  showToast(`Выбран оператор: ${OPERATORS.find(o => o.id === opId).name}`);
+}
+
+// =====================================================
+// 11. CART & LOCAL CHECKOUT
+// =====================================================
+function addToCart(id) {
+  const existing = state.cart.find(i => i.id === id);
+  if (existing) existing.qty += 1;
+  else state.cart.push({ id, qty: 1 });
+  saveCart();
+  renderCatalog();
+  showToast('Тариф добавлен в корзину');
+}
+
+function changeQty(id, delta) {
+  const item = state.cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+  saveCart();
+  renderCatalog();
+}
+
+function clearCart() {
+  state.cart = [];
+  saveCart();
+  renderCatalog();
+  showToast('Корзина очищена');
+}
+
+function saveCart() {
+  SafeStorage.set('metarif_cart_v3', state.cart);
+  renderCart();
+}
+
+function renderCart() {
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  const clearBtn = document.getElementById('clearCartBtn');
+
+  if (!state.cart.length) {
+    clearBtn.classList.add('hidden');
+    container.innerHTML = `
+      <div class="h-full flex flex-col items-center justify-center text-center py-12">
+        <div class="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-500 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-2.3 2.3a1 1 0 00.7 1.7H17"/>
+          </svg>
+        </div>
+        <div class="text-sm font-bold text-slate-300">Корзина пуста</div>
+        <p class="text-xs text-slate-500 mt-1">Выберите тариф из каталога metarif</p>
+      </div>`;
+    footer.classList.add('hidden');
+    return;
+  }
+
+  clearBtn.classList.remove('hidden');
+  footer.classList.remove('hidden');
+  let total = 0;
+  container.innerHTML = state.cart.map(ci => {
+    const t = TARIFFS.find(x => x.id === ci.id);
+    if (!t) return '';
+    const op = OPERATORS.find(o => o.id === t.operator);
+    const cLabel = CONNECT_BADGE_MAP[t.connectKey].label;
+    total += t.price * ci.qty;
+    return `
+      <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          ${renderMiniSim(t.operator)}
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase" style="color:${op.accent}">${op.name} • <span class="text-slate-400">${cLabel}</span></div>
+            <div class="text-xs font-bold text-white truncate">${t.name}</div>
+            <div class="text-[11px] text-slate-400">${t.price.toLocaleString('ru-RU')} ₽ × ${ci.qty}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="changeQty('${t.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">−</button>
+          <span class="text-xs font-bold text-white w-5 text-center">${ci.qty}</span>
+          <button onclick="changeQty('${t.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">+</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('cartTotal').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+  updateConnectTypeButtons();
+}
+
+function setConnectType(type) {
+  state.connectType = type;
+  updateConnectTypeButtons();
+}
+
+function updateConnectTypeButtons() {
+  document.querySelectorAll('.ctype-btn').forEach(btn => {
+    const active = btn.dataset.ctype === state.connectType;
+    btn.className = `ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition ${
+      active
+        ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300'
+        : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
+    }`;
+  });
+}
+
+function toggleCart(open) {
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('cartOverlay');
+  if (open) {
+    overlay.classList.remove('hidden');
+    drawer.classList.remove('translate-x-full');
+  } else {
+    overlay.classList.add('hidden');
+    drawer.classList.add('translate-x-full');
+  }
+}
+
+function toggleMobileMenu(force) {
+  const el = document.getElementById('mobileMenu');
+  if (typeof force === 'boolean') el.classList.toggle('hidden', !force);
+  else el.classList.toggle('hidden');
+}
+
+let lastOrderSummary = '';
+function createLocalOrder() {
+  if (!state.cart.length) return;
+  const orderNum = 'MT-' + Math.floor(1000 + Math.random() * 9000);
+  const region = (document.getElementById('orderRegion').value || 'Не указан').trim();
+  const comment = (document.getElementById('orderComment').value || 'Нет').trim();
+
+  let total = 0;
+  const lines = state.cart.map(ci => {
+    const t = TARIFFS.find(x => x.id === ci.id);
+    const op = OPERATORS.find(o => o.id === t.operator);
+    const cLabel = CONNECT_BADGE_MAP[t.connectKey].label;
+    const sum = t.price * ci.qty;
+    total += sum;
+    return `• ${op.name} — ${t.name} [${cLabel}] (${ci.qty} шт.) — ${sum.toLocaleString('ru-RU')} ₽`;
+  });
+
+  lastOrderSummary = [
+    `Заявка metarif: ${orderNum}`,
+    `Дата: ${new Date().toLocaleString('ru-RU')}`,
+    `Способ подключения: ${state.connectType}`,
+    `Регион: ${region}`,
+    `Комментарий: ${comment}`,
+    `---`,
+    ...lines,
+    `---`,
+    `Итого к подключению: ${total.toLocaleString('ru-RU')} ₽`
+  ].join('\n');
+
+  document.getElementById('orderIdBadge').textContent = orderNum;
+  document.getElementById('orderSummaryText').textContent = lastOrderSummary;
+
+  state.cart = [];
+  saveCart();
+  renderCatalog();
+  toggleCart(false);
+
+  const modal = document.getElementById('orderModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function copyOrderText() {
+  const done = () => showToast('Состав заявки скопирован в буфер обмена');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastOrderSummary).then(done).catch(() => fallbackCopy(lastOrderSummary, done));
+  } else {
+    fallbackCopy(lastOrderSummary, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  cb();
+}
+
+function closeOrderModal() {
+  const modal = document.getElementById('orderModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+// =====================================================
+// 12. REVIEWS & FAQ
+// =====================================================
+function renderReviews() {
+  const grid = document.getElementById('reviewsGrid');
+  grid.innerHTML = state.reviews.map(r => `
+    <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <div class="font-bold text-sm text-white">${escapeHtml(r.name)}</div>
+          <div class="text-xs text-amber-400">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(r.text)}</p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+        <span class="font-semibold text-cyan-400">${escapeHtml(r.op)}</span>
+        <span>${escapeHtml(r.date)}</span>
+      </div>
+    </div>`).join('');
+}
+
+function toggleReviewForm() {
+  document.getElementById('reviewFormWrap').classList.toggle('hidden');
+}
+
+function addReview() {
+  const name = document.getElementById('revName').value.trim();
+  const op = document.getElementById('revOp').value;
+  const stars = parseInt(document.getElementById('revStars').value, 10) || 5;
+  const text = document.getElementById('revText').value.trim();
+  if (!name || !text) {
+    showToast('Заполните имя и текст отзыва');
+    return;
+  }
+  const now = new Date().toLocaleDateString('ru-RU');
+  state.reviews.unshift({ name, op, stars, date: now, text });
+  SafeStorage.set('metarif_reviews_v3', state.reviews);
+  document.getElementById('revName').value = '';
+  document.getElementById('revText').value = '';
+  toggleReviewForm();
+  renderReviews();
+  showToast('Отзыв добавлен!');
+}
+
+function renderFaq() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQ_ITEMS.map((item, idx) => `
+    <div class="glass rounded-2xl overflow-hidden">
+      <button onclick="toggleFaq(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+        <span class="text-sm font-bold text-white">${item.q}</span>
+        <span id="faqIcon${idx}" class="text-cyan-400 font-bold text-lg transition-transform">+</span>
+      </button>
+      <div id="faqAns${idx}" class="hidden px-5 pb-4 text-xs text-slate-400 leading-relaxed">${item.a}</div>
+    </div>`).join('');
+}
+
+function toggleFaq(idx) {
+  const ans = document.getElementById('faqAns' + idx);
+  const icon = document.getElementById('faqIcon' + idx);
+  const isOpen = !ans.classList.contains('hidden');
+  ans.classList.toggle('hidden', isOpen);
+  icon.textContent = isOpen ? '+' : '−';
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+// =====================================================
+// 13. GLOBAL LISTENERS & INIT
+// =====================================================
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDetailModal();
+    closeOrderModal();
+    toggleCart(false);
+  }
+});
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('hidden', window.scrollY < 420);
+});
+
+document.getElementById('searchInput').addEventListener('input', renderCatalog);
+document.getElementById('heroCount').textContent = TARIFFS.length;
+renderSimFilterBar();
+updateFilterButtons();
+renderCatalog();
+renderCart();
+renderReviews();
+renderFaq();
+</script>
+</body>
+</html>
