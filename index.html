@@ -248,28 +248,28 @@
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Актуальная линейка 2026 • Закрытые тарифы операторов
+            Обновлённый каталог 2026 • Закрытые тарифы операторов
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.12]">
             Непубличные тарифы <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-400">с безлимитным интернетом</span>
           </h1>
           <p class="mt-3 text-slate-400 text-sm sm:text-base max-w-xl">
-            Выгодное подключение на новый номер, перенос на ваш действующий номер или улучшение вашего текущего тарифа — для смартфонов, 4G/5G модемов и роутеров.
+            Выгодное подключение на новый номер или на ваш действующий номер (смена тарифа и активация постоянных скидок) — для смартфонов, 4G/5G модемов и роутеров.
           </p>
         </div>
 
         <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
           <div class="glass rounded-2xl px-4 py-3 text-center">
-            <div class="text-xl sm:text-2xl font-extrabold text-white" id="heroCount">24</div>
-            <div class="text-[11px] text-slate-400">тарифа в базе</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-white" id="heroCount">39</div>
+            <div class="text-[11px] text-slate-400">тарифов в базе</div>
           </div>
           <div class="glass rounded-2xl px-4 py-3 text-center">
             <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">5G/LTE</div>
             <div class="text-[11px] text-slate-400">без лимитов</div>
           </div>
           <div class="glass rounded-2xl px-4 py-3 text-center">
-            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">до −30%</div>
-            <div class="text-[11px] text-slate-400">скидки сейчас</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">от 99 ₽</div>
+            <div class="text-[11px] text-slate-400">абонплата/мес</div>
           </div>
         </div>
       </div>
@@ -294,7 +294,7 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
             </svg>
-            <input id="searchInput" type="text" placeholder="Поиск тарифа (безлимит, роутер, ваш номер, БИ, ОНЛАЙН+...)"
+            <input id="searchInput" type="text" placeholder="Поиск тарифа (Смарт для своих, Торрент, Супер решение, Момент, роутер...)"
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition" />
           </div>
 
@@ -307,6 +307,7 @@
           <select id="sortSelect" onchange="renderCatalog()"
             class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none focus:border-cyan-500 shrink-0">
             <option value="hits">Сначала хиты</option>
+            <option value="new">Сначала новинки 2026</option>
             <option value="sale">Со скидкой</option>
             <option value="price_asc">Дешевле</option>
             <option value="price_desc">Дороже</option>
@@ -314,19 +315,18 @@
           </select>
         </div>
 
-        <!-- Connection Format Filter Row -->
+        <!-- Unified Connection Format Filter Row -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Формат подключения:</span>
           <button data-fmt="all" onclick="setFormatFilter('all')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Все форматы</button>
           <button data-fmt="new" onclick="setFormatFilter('new')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Новый номер</button>
-          <button data-fmt="own_num" onclick="setFormatFilter('own_num')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">На ваш номер</button>
-          <button data-fmt="own_tariff" onclick="setFormatFilter('own_tariff')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">На ваш тариф</button>
+          <button data-fmt="own" onclick="setFormatFilter('own')" class="fmt-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">На ваш номер</button>
         </div>
       </div>
 
       <!-- Result Counter -->
       <div class="mt-4 mb-3 flex items-center justify-between text-xs text-slate-400">
-        <span id="catalogCount">Найдено тарифов: 24</span>
+        <span id="catalogCount">Найдено тарифов: 39</span>
         <span class="hidden sm:inline">На фото каждой карточки указан доступный формат номера</span>
       </div>
 
@@ -380,7 +380,7 @@
         <div class="glass rounded-2xl p-5">
           <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-extrabold flex items-center justify-center mb-3">01</div>
           <h3 class="font-bold text-white mb-1">Выбор тарифа</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Выберите тариф для смартфона или роутера, обратив внимание на формат: новый номер, ваш номер или ваш тариф.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Выберите тариф для смартфона или роутера, обратив внимание на формат: новый номер или на ваш действующий номер.</p>
         </div>
         <div class="glass rounded-2xl p-5">
           <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 font-extrabold flex items-center justify-center mb-3">02</div>
@@ -525,10 +525,9 @@
       <div id="checkoutForm" class="space-y-3">
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Способ подключения</label>
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-3 gap-1.5">
             <button type="button" onclick="setConnectType('Новый номер')" data-ctype="Новый номер" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">Новый номер</button>
             <button type="button" onclick="setConnectType('На ваш номер')" data-ctype="На ваш номер" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">На ваш номер</button>
-            <button type="button" onclick="setConnectType('На ваш тариф')" data-ctype="На ваш тариф" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">На ваш тариф</button>
             <button type="button" onclick="setConnectType('eSIM')" data-ctype="eSIM" class="ctype-btn py-2 px-2 rounded-lg text-xs font-semibold border transition">eSIM</button>
           </div>
         </div>
@@ -605,7 +604,7 @@ const SafeStorage = (() => {
 })();
 
 // =====================================================
-// 2. OPERATORS & CONNECTION FORMAT STYLES
+// 2. OPERATORS & UNIFIED CONNECTION FORMAT STYLES
 // =====================================================
 const OPERATORS = [
   { id: 'all', name: 'ВСЕ СЕТИ', accent: '#38BDF8', glow: 'rgba(56,189,248,0.45)', chip: 'gold' },
@@ -625,10 +624,6 @@ const CONNECT_BADGE_MAP = {
     label: 'НА ВАШ НОМЕР',
     cls: 'bg-violet-500/95 text-white border-violet-300/60 shadow-violet-500/30'
   },
-  own_tariff: {
-    label: 'НА ВАШ ТАРИФ',
-    cls: 'bg-amber-400/95 text-slate-950 border-amber-200/70 shadow-amber-500/30'
-  },
   both_num: {
     label: 'НОВЫЙ / НА ВАШ НОМЕР',
     cls: 'bg-sky-400/95 text-slate-950 border-sky-200/70 shadow-sky-500/30'
@@ -636,14 +631,35 @@ const CONNECT_BADGE_MAP = {
 };
 
 // =====================================================
-// 3. 24 ACTUAL TARIFFS (MTS 5, Beeline 5, MegaFon 6, Tele2 4, YOTA 4)
+// 3. 39 ACTUAL TARIFFS (MTS 8, Beeline 9, MegaFon 9, Tele2 7, YOTA 6)
 // =====================================================
 const TARIFFS = [
-  // --- МТС (5) ---
+  // --- МТС (8) ---
+  {
+    id: 'mts-smart-svoi-unlim',
+    operator: 'mts',
+    name: 'Смарт для своих Безлимит',
+    connectKey: 'own_num',
+    bannerMain: '∞ ГБ + 600 МИН',
+    bannerSub: 'Легендарный хит • 250 ₽/мес',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '600 мин',
+    monthly: 250,
+    price: 1000,
+    oldPrice: 3000,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Самый востребованный закрытый тариф МТС с безлимитным интернетом и пакетом 600 минут на ваш действующий номер.',
+    features: ['Подключается на ваш номер МТС', 'Безлимитный 4G/LTE интернет', '600 минут и 600 SMS на номера региона', 'Абонентская плата всего 250 ₽/мес']
+  },
   {
     id: 'mts-econom-m',
     operator: 'mts',
-    name: 'М-Сеть Эконом М',
+    name: 'М-Сеть Эконом М Безлимит',
     connectKey: 'new_num',
     bannerMain: 'БЕЗЛИМИТ 4G',
     bannerSub: '600 мин • Раздача Wi-Fi',
@@ -653,8 +669,8 @@ const TARIFFS = [
     minutes: '600 мин',
     monthly: 350,
     price: 1690,
-    oldPrice: 2100,
-    rating: 4.9,
+    oldPrice: 2500,
+    rating: 5.0,
     hit: true,
     isNew: false,
     selfReg: true,
@@ -662,54 +678,117 @@ const TARIFFS = [
     features: ['Безлимитный 4G/LTE интернет', 'Раздача на другие устройства включена', 'Быстрая саморегистрация SIM / eSIM', 'Работает по всей РФ без роуминга']
   },
   {
+    id: 'mts-econom-l-unlim',
+    operator: 'mts',
+    name: 'М-Сеть Эконом L Безлимит',
+    connectKey: 'new_num',
+    bannerMain: '1200 МИН + ∞ ГБ',
+    bannerSub: 'Расширенный пакет • Без роуминга',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1200 мин',
+    monthly: 490,
+    price: 2490,
+    oldPrice: 4000,
+    rating: 4.9,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Старшая версия линейки М-Сеть с увеличенным пакетом звонков по всей России и безлимитным скоростным интернетом.',
+    features: ['1200 минут на все сети России', 'Полный безлимит 4G/LTE и раздача Wi-Fi', 'Быстрая саморегистрация новой SIM', 'Единые условия по всей стране']
+  },
+  {
+    id: 'mts-mset-svoi',
+    operator: 'mts',
+    name: 'М-Сеть Для Своих',
+    connectKey: 'both_num',
+    bannerMain: '800 МИН + ∞ ГБ',
+    bannerSub: 'Новый или на ваш номер',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '800 мин',
+    monthly: 390,
+    price: 2950,
+    oldPrice: 3950,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Универсальный непубличный тариф М-Сеть с возможностью оформления новой SIM-карты или перевода вашего номера.',
+    features: ['Подключение на новый или ваш номер', 'Безлимитный интернет без урезания скорости', '800 минут на все номера РФ', 'Поддержка физической SIM и eSIM']
+  },
+  {
     id: 'mts-router-max',
     operator: 'mts',
-    name: 'М-Модем Безлимит 100',
+    name: 'М-Сеть БЕЗЛИМИТ для роутера',
     connectKey: 'new_num',
-    bannerMain: 'МОДЕМ БЕЗЛИМИТ',
-    bannerSub: 'Для 4G/5G роутеров',
+    bannerMain: 'РОУТЕР БЕЗЛИМИТ',
+    bannerSub: 'Для 4G/5G модемов и роутеров',
     device: 'router',
     deviceLabel: 'Роутер / модем',
     internet: 'Безлимит ГБ',
     minutes: 'Только сеть',
     monthly: 550,
-    price: 2200,
-    oldPrice: null,
-    rating: 4.8,
+    price: 2850,
+    oldPrice: 4500,
+    rating: 4.9,
     hit: true,
     isNew: false,
     selfReg: true,
-    desc: 'Интернет-тариф для 4G-модемов и Wi-Fi роутеров без ограничений скорости, прошивки и блокировки торрентов.',
+    desc: 'Специализированный интернет-тариф МТС для 4G-модемов и Wi-Fi роутеров без ограничений скорости и блокировки торрентов.',
     features: ['Полный безлимит трафика для роутеров', 'Не требуется смена IMEI или TTL', 'Высокий приоритет в сети LTE', 'Саморегистрация за 5 минут']
   },
   {
-    id: 'mts-smart-vip',
+    id: 'mts-smart-business-xl',
     operator: 'mts',
-    name: 'МТС Персональный VIP',
-    connectKey: 'own_num',
-    bannerMain: '1500 МИН + ∞ ГБ',
-    bannerSub: 'Переход со своим номером',
+    name: 'Умный Бизнес XL Фикс',
+    connectKey: 'both_num',
+    bannerMain: '2500 МИН + ∞ ГБ',
+    bannerSub: 'Корпоративный VIP-пакет',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Безлимит ГБ',
-    minutes: '1500 мин',
-    monthly: 490,
-    price: 2990,
-    oldPrice: 3600,
+    minutes: '2500 мин',
+    monthly: 650,
+    price: 3500,
+    oldPrice: null,
+    rating: 4.9,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Максимальный корпоративный пакет МТС с фиксированной абонентской платой, 2500 минутами и безлимитным интернетом.',
+    features: ['2500 минут по всей России без роуминга', 'Фиксированная абонплата 650 ₽/мес', 'Безлимитный интернет 4G/LTE с раздачей', 'Доступна саморегистрация']
+  },
+  {
+    id: 'mts-diler-2',
+    operator: 'mts',
+    name: 'ДИЛЕР 2.0 Безлимит',
+    connectKey: 'new_num',
+    bannerMain: '300 ₽/МЕС • ∞ ГБ',
+    bannerSub: 'Спецтариф • 500 мин',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '500 мин',
+    monthly: 300,
+    price: 1500,
+    oldPrice: 3500,
     rating: 5.0,
-    hit: true,
+    hit: false,
     isNew: false,
-    selfReg: false,
-    desc: 'Максимальный пакет минут и безлимитного интернета с подключением напрямую на ваш действующий номер МТС.',
-    features: ['Сохраняете свой привычный номер МТС', 'Безлимитный интернет 4G/LTE', 'Бесплатные входящие по всей России', 'Официальное подключение тарифа']
+    selfReg: true,
+    desc: 'Специальный дилерский тариф с низкой абонентской платой 300 ₽/мес и полным безлимитным интернетом.',
+    features: ['Всего 300 ₽ ежемесячная плата', 'Безлимитный 4G/LTE интернет', '500 минут на номера России', 'Быстрая саморегистрация']
   },
   {
     id: 'mts-discount-70',
     operator: 'mts',
     name: 'МТС Скидка 70% Навсегда',
-    connectKey: 'own_tariff',
+    connectKey: 'own_num',
     bannerMain: 'СКИДКА −70%',
-    bannerSub: 'На ваш текущий тариф',
+    bannerSub: 'Подключение на ваш номер',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Ваш пакет ГБ',
@@ -721,102 +800,186 @@ const TARIFFS = [
     hit: false,
     isNew: true,
     selfReg: false,
-    desc: 'Подключение постоянной скидки 70% на абонентскую плату прямо на ваш действующий тариф МТС без смены номера.',
-    features: ['Ваш текущий тариф и номер остаются прежними', 'Экономия до 70% каждый месяц', 'Дистанционная активация за 1–3 дня', 'Без скрытых подписок']
+    desc: 'Подключение постоянной скидки 70% на абонентскую плату напрямую на ваш действующий номер МТС без замены SIM-карты.',
+    features: ['Ваш номер и параметры связи остаются прежними', 'Экономия до 70% каждый месяц навсегда', 'Дистанционная активация за 1–3 дня', 'Без скрытых подписок']
   },
+
+  // --- билайн (9) ---
   {
-    id: 'mts-ultra-2026',
-    operator: 'mts',
-    name: 'МТС Супер-Сеть 5G',
-    connectKey: 'both_num',
-    bannerMain: '5G READY 2026',
-    bannerSub: '1000 мин • Безлимит',
+    id: 'bee-super-245',
+    operator: 'beeline',
+    name: 'БИ Супер решение 245',
+    connectKey: 'new_num',
+    bannerMain: '245 ₽/МЕС • ∞ ГБ',
+    bannerSub: '600 мин • Саморегистрация',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Безлимит ГБ',
-    minutes: '1000 мин',
-    monthly: 440,
-    price: 2450,
+    minutes: '600 мин',
+    monthly: 245,
+    price: 2000,
     oldPrice: null,
-    rating: 4.8,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Один из самых выгодных тарифов билайн: безлимитный интернет, 600 минут и абонентская плата всего 245 ₽ в месяц.',
+    features: ['Абонентская плата всего 245 ₽/мес', 'Безлимитный 4G/LTE интернет', '600 минут на номера по всей России', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'bee-super-350',
+    operator: 'beeline',
+    name: 'БИ Супер решение 350',
+    connectKey: 'both_num',
+    bannerMain: '1200 МИН + ∞ ГБ',
+    bannerSub: '350 ₽/мес • Новый или ваш номер',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1200 мин',
+    monthly: 350,
+    price: 2500,
+    oldPrice: null,
+    rating: 5.0,
     hit: false,
     isNew: true,
     selfReg: true,
-    desc: 'Обновлённая линейка 2026 года с повышенным приоритетом скорости в загруженных районах и поддержкой eSIM.',
-    features: ['Доступна новая SIM или переход со своим номером', 'Приоритетный доступ к LTE-A / 5G', '1000 минут на все сети РФ', 'Бесплатная раздача Wi-Fi']
+    desc: 'Увеличенный пакет на 1200 минут и безлимитный интернет за 350 ₽/мес с возможностью подключения на ваш номер.',
+    features: ['1200 минут на все сети России', 'Полный безлимит интернета 4G/LTE', 'Новый номер или подключение на ваш номер', 'Поддержка eSIM']
   },
-
-  // --- билайн (5) ---
   {
-    id: 'bee-bezlimit-pro',
+    id: 'bee-telecom-215',
     operator: 'beeline',
-    name: 'БИ Безлимит Pro',
+    name: 'БИ Телеком 215 Безлимит',
     connectKey: 'new_num',
-    bannerMain: 'РОУТЕР БЕЗЛИМИТ',
-    bannerSub: 'Без урезания скорости',
+    bannerMain: '215 ₽/МЕС • ∞ ГБ',
+    bannerSub: '500 мин • Распродажа',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '500 мин',
+    monthly: 215,
+    price: 1500,
+    oldPrice: 2000,
+    rating: 5.0,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Выгодный корпоративный тариф билайн с абонентской платой 215 ₽/мес, безлимитным интернетом и пакетом 500 минут.',
+    features: ['Абонентская плата всего 215 ₽/мес', 'Безлимитный интернет 4G/LTE', '500 минут по всей России', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'bee-unlim-99',
+    operator: 'beeline',
+    name: 'БИ Безлимитный интернет 99',
+    connectKey: 'new_num',
+    bannerMain: 'ОТ 99 ₽ • РОУТЕР',
+    bannerSub: 'Безлимит для модемов и роутеров',
     device: 'router',
     deviceLabel: 'Роутер / модем',
     internet: 'Безлимит ГБ',
     minutes: 'Только сеть',
-    monthly: 450,
-    price: 1850,
-    oldPrice: 2300,
-    rating: 4.9,
+    monthly: 99,
+    price: 2400,
+    oldPrice: 3000,
+    rating: 5.0,
     hit: true,
     isNew: false,
     selfReg: true,
-    desc: 'Популярный тариф билайн для дачи, дома и офиса. Работает в любых модемах и роутерах из коробки без прошивки.',
-    features: ['Полный безлимит без шейпинга скорости', 'Работает в штатных 4G-модемах и роутерах', 'Стабильный пинг для онлайн-игр и ТВ', 'Быстрая саморегистрация']
+    desc: 'Стартовый безлимитный интернет-тариф от 99 ₽/мес (далее 390 ₽/мес) для 4G-модемов, роутеров и планшетов.',
+    features: ['Первый месяц 99 ₽, далее 390 ₽/мес', 'Работает в любых модемах и роутерах из коробки', 'Не требует прошивки и смены IMEI', 'Быстрая саморегистрация']
   },
   {
-    id: 'bee-smart-comfort',
+    id: 'bee-unlim-295',
     operator: 'beeline',
-    name: 'БИ Смарт Комфорт',
-    connectKey: 'both_num',
-    bannerMain: '50 ГБ + СОЦСЕТИ',
-    bannerSub: '800 мин • 320 ₽/мес',
-    device: 'phone',
-    deviceLabel: 'Смартфон',
-    internet: '50 ГБ + ∞ соц.',
-    minutes: '800 мин',
-    monthly: 320,
-    price: 1490,
-    oldPrice: null,
-    rating: 4.7,
-    hit: false,
+    name: 'БИ Безлимитный Интернет 295',
+    connectKey: 'new_num',
+    bannerMain: 'РОУТЕР 295 ₽/МЕС',
+    bannerSub: 'Полный безлимит без урезания',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 295,
+    price: 1500,
+    oldPrice: 3500,
+    rating: 4.8,
+    hit: true,
     isNew: false,
     selfReg: true,
-    desc: 'Выгодный ежедневный тариф с низкой абонентской платой и безлимитом на мессенджеры, видео и соцсети.',
-    features: ['Абонентская плата всего 320 ₽/мес', 'Безлимит на Telegram, VK и видео', 'Перенос неизрасходованных остатков', 'Новая SIM или переход со своим номером']
+    desc: 'Специальный интернет-тариф для дома, дачи и офиса с низкой абонентской платой 295 ₽/мес и полным безлимитом.',
+    features: ['Фиксированная плата 295 ₽/мес', 'Безлимитный трафик на максимальной скорости', 'Подходит для любых 4G Wi-Fi роутеров', 'Саморегистрация по паспорту']
   },
   {
-    id: 'bee-ultra-max',
+    id: 'bee-svoi-300',
     operator: 'beeline',
-    name: 'БИ Ультра Безлимит',
+    name: 'БИ Тариф для своих 300',
     connectKey: 'own_num',
-    bannerMain: '2000 МИН + ∞ ГБ',
-    bannerSub: 'На ваш номер билайн',
+    bannerMain: '800 МИН + ∞ ГБ',
+    bannerSub: '300 ₽/мес • На ваш номер',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Безлимит ГБ',
-    minutes: '2000 мин',
-    monthly: 590,
-    price: 3290,
-    oldPrice: 3990,
-    rating: 4.9,
+    minutes: '800 мин',
+    monthly: 300,
+    price: 1800,
+    oldPrice: 2800,
+    rating: 5.0,
     hit: false,
     isNew: false,
-    selfReg: false,
-    desc: 'Премиальный корпоративный тариф с полным безлимитом трафика и 2000 минутами на любые номера России.',
-    features: ['Подключение на ваш текущий номер билайн', '2000 минут по всей стране', 'Полный безлимит 4G/LTE с раздачей', 'Поддержка eSIM']
+    selfReg: true,
+    desc: 'Закрытый тариф для действующих абонентов билайн с сохранением номера, безлимитным интернетом и 800 минутами.',
+    features: ['Подключается на ваш номер билайн', 'Всего 300 ₽ ежемесячная плата', 'Безлимитный интернет 4G/LTE', '800 минут на номера России']
+  },
+  {
+    id: 'bee-x7-165',
+    operator: 'beeline',
+    name: 'БИ Х7 165 Эконом',
+    connectKey: 'new_num',
+    bannerMain: '165 ₽/МЕС • 50 ГБ',
+    bannerSub: '400 мин + Безлимит соцсети',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: '50 ГБ + ∞ соц.',
+    minutes: '400 мин',
+    monthly: 165,
+    price: 2500,
+    oldPrice: 3500,
+    rating: 4.8,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Ультрабюджетный тариф с абонентской платой 165 ₽/мес, 50 ГБ трафика и безлимитом на мессенджеры и соцсети.',
+    features: ['Рекордно низкая плата 165 ₽/мес', '50 ГБ интернета + безлимитные мессенджеры', '400 минут на номера по России', 'Саморегистрация новой SIM']
+  },
+  {
+    id: 'bee-atom-unlim',
+    operator: 'beeline',
+    name: 'БИ АТОМ Безлимит',
+    connectKey: 'both_num',
+    bannerMain: '1500 МИН + ∞ ГБ',
+    bannerSub: 'Максимальный приоритет сети',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1500 мин',
+    monthly: 450,
+    price: 2800,
+    oldPrice: null,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Корпоративная линейка АТОМ с большим пакетом минут, безлимитным интернетом и бесплатной раздачей по Wi-Fi.',
+    features: ['1500 минут по всей стране', 'Полный безлимит 4G/LTE + раздача Wi-Fi', 'Новый номер или на ваш номер билайн', 'Поддержка eSIM']
   },
   {
     id: 'bee-boost-tariff',
     operator: 'beeline',
     name: 'БИ Опция Безлимит + −50%',
-    connectKey: 'own_tariff',
-    bannerMain: '∞ ГБ + СКИДКА',
-    bannerSub: 'Улучшение вашего тарифа',
+    connectKey: 'own_num',
+    bannerMain: '∞ ГБ + СКИДКА −50%',
+    bannerSub: 'Активация на ваш номер',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Безлимит ГБ',
@@ -825,167 +988,293 @@ const TARIFFS = [
     price: 1790,
     oldPrice: 2290,
     rating: 4.8,
-    hit: true,
+    hit: false,
     isNew: true,
     selfReg: false,
-    desc: 'Активация безлимитного интернета и 50% скидки на абонентскую плату прямо на ваш действующий тариф билайн.',
-    features: ['Сохраняете ваш текущий тарифный план', 'Добавляется опция безлимитного 4G', 'Скидка 50% на ежемесячную оплату', 'Подключение без визита в салон']
+    desc: 'Активация безлимитного интернета и 50% скидки на абонентскую плату прямо на ваш действующий номер билайн.',
+    features: ['Сохраняете ваш действующий номер билайн', 'Добавляется опция безлимитного 4G', 'Скидка 50% на ежемесячную оплату', 'Подключение без визита в салон']
+  },
+
+  // --- МегаФон (9) ---
+  {
+    id: 'mega-torrent-unlim',
+    operator: 'megafon',
+    name: 'МегаФон Безлимитный ТОРРЕНТ',
+    connectKey: 'new_num',
+    bannerMain: 'ТОРРЕНТ + 5G ∞ ГБ',
+    bannerSub: 'Без ограничений P2P и скорости',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит P2P / ГБ',
+    minutes: 'Только сеть',
+    monthly: 650,
+    price: 4490,
+    oldPrice: 6500,
+    rating: 5.0,
+    hit: true,
+    isNew: true,
+    selfReg: true,
+    desc: 'Топовый интернет-тариф МегаФон для роутеров с открытым P2P/торрент-трафиком и максимальной скоростью LTE-Advanced.',
+    features: ['Полностью открытый торрент и P2P трафик', 'Без урезания скорости 24/7', 'Работает в любых 4G/5G роутерах без прошивки', 'Быстрая саморегистрация']
   },
   {
-    id: 'bee-home-500',
-    operator: 'beeline',
-    name: 'БИ Модем Турбо 2026',
+    id: 'mega-unlim-300',
+    operator: 'megafon',
+    name: 'МегаФон Безлимитный интернет 300',
     connectKey: 'new_num',
-    bannerMain: 'ТУРБО 4G+ LTE',
-    bannerSub: 'Приоритет для роутера',
+    bannerMain: 'РОУТЕР 300 ₽/МЕС',
+    bannerSub: 'Безлимит LTE-A для модемов',
     device: 'router',
     deviceLabel: 'Роутер / модем',
     internet: 'Безлимит ГБ',
     minutes: 'Только сеть',
-    monthly: 520,
-    price: 2150,
+    monthly: 300,
+    price: 2500,
+    oldPrice: 3200,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Хит для загородных 4G-роутеров и модемов: полный безлимитный интернет МегаФон всего за 300 ₽ в месяц.',
+    features: ['Абонентская плата всего 300 ₽/мес', 'Безлимитный интернет по всей России', 'Для любых штатных роутеров и модемов', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'mega-upravlyai-250',
+    operator: 'megafon',
+    name: 'МегаФон Управляй 250',
+    connectKey: 'both_num',
+    bannerMain: '250 ₽/МЕС • ∞ ГБ',
+    bannerSub: '600 мин • Новый или ваш номер',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '600 мин',
+    monthly: 250,
+    price: 1500,
+    oldPrice: null,
+    rating: 4.9,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Доступный корпоративный тариф МегаФон с безлимитным интернетом и пакетом 600 минут за 250 ₽/мес.',
+    features: ['Всего 250 ₽ ежемесячная плата', 'Безлимитный 4G/LTE интернет', '600 минут на все номера России', 'Новый номер или подключение на ваш номер']
+  },
+  {
+    id: 'mega-svoi-350',
+    operator: 'megafon',
+    name: 'МегаФон Для своих 350',
+    connectKey: 'own_num',
+    bannerMain: '1200 МИН + ∞ ГБ',
+    bannerSub: 'На ваш номер МегаФон',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1200 мин',
+    monthly: 350,
+    price: 2900,
+    oldPrice: 3900,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Закрытый тариф для перехода со своим действующим номером МегаФон: 1200 минут и безлимитный интернет за 350 ₽/мес.',
+    features: ['Подключается на ваш текущий номер МегаФон', '1200 минут на любые номера РФ', 'Безлимитный интернет с раздачей Wi-Fi', 'Абонентская плата 350 ₽/мес']
+  },
+  {
+    id: 'mega-moment-unlim',
+    operator: 'megafon',
+    name: 'МегаФон Момент Безлимит',
+    connectKey: 'new_num',
+    bannerMain: 'МОМЕНТ • 800 МИН',
+    bannerSub: 'Мгновенный запуск • Безлимит',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '800 мин',
+    monthly: 380,
+    price: 2500,
+    oldPrice: 3000,
+    rating: 4.8,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Специальная серия МегаФон с моментальной саморегистрацией, безлимитным интернетом и пакетом 800 минут по РФ.',
+    features: ['Быстрая активация по саморегистрации', 'Безлимитный интернет 4G/LTE', '800 минут на все сети России', 'Бесплатная раздача Wi-Fi']
+  },
+  {
+    id: 'mega-zakachaisya-100',
+    operator: 'megafon',
+    name: 'МегаФон ЗАКАЧАЙСЯ 100ГБ',
+    connectKey: 'new_num',
+    bannerMain: '100 ГБ LTE MAX',
+    bannerSub: 'Для роутеров, модемов и планшетов',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: '100 ГБ',
+    minutes: 'Только сеть',
+    monthly: 320,
+    price: 1500,
+    oldPrice: null,
+    rating: 4.8,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Надёжный пакет 100 ГБ на максимальной скорости МегаФон для дачных роутеров, автомагнитол и камер наблюдения.',
+    features: ['100 ГБ высокоскоростного интернета', 'Работает в любых модемах и роутерах', 'Остатки трафика переносятся', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'mega-200gb-1000',
+    operator: 'megafon',
+    name: 'МегаФон 200ГБ Интернета',
+    connectKey: 'new_num',
+    bannerMain: '200 ГБ • ПОДКЛ. 1000 ₽',
+    bannerSub: 'Выгодный старт для роутера',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: '200 ГБ',
+    minutes: 'Только сеть',
+    monthly: 450,
+    price: 1000,
+    oldPrice: 1800,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Большой пакет 200 ГБ ежемесячно с минимальной стоимостью подключения всего 1000 ₽.',
+    features: ['200 ГБ трафика каждый месяц', 'Минимальная цена подключения 1000 ₽', 'Подходит для любых 4G-роутеров', 'Саморегистрация новой SIM']
+  },
+  {
+    id: 'mega-discount-50',
+    operator: 'megafon',
+    name: 'МегаФон Скидка 50% Навсегда',
+    connectKey: 'own_num',
+    bannerMain: 'СКИДКА −50%',
+    bannerSub: 'На ваш действующий номер',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Ваш пакет ГБ',
+    minutes: 'Ваши минуты',
+    monthly: 260,
+    price: 2000,
+    oldPrice: 2800,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: false,
+    desc: 'Подключение постоянной скидки 50% на абонентскую плату напрямую на ваш действующий номер МегаФон.',
+    features: ['Ваш номер и параметры связи сохраняются', 'Бессрочная скидка 50% каждый месяц', 'Дистанционное подключение без замены SIM', 'Без скрытых подписок']
+  },
+  {
+    id: 'mega-internet-10rub',
+    operator: 'megafon',
+    name: 'МегаФон Интернет 10 рублей',
+    connectKey: 'new_num',
+    bannerMain: '10 ₽/СУТКИ • ∞ ГБ',
+    bannerSub: 'Посуточная оплата • 5G/LTE',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 300,
+    price: 3900,
+    oldPrice: 4900,
+    rating: 5.0,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Уникальный тариф с посуточным списанием 10 ₽/день (300 ₽/мес) и полным безлимитным интернетом без ограничений.',
+    features: ['Удобная оплата 10 ₽ в сутки', 'Полный безлимит 4G/LTE для роутеров и смартфонов', 'Не сгорает при паузах в использовании', 'Быстрая саморегистрация']
+  },
+
+  // --- Tele2 / t2 (7) ---
+  {
+    id: 't2-online-plus-1000',
+    operator: 'tele2',
+    name: 'Т2 ОНЛАЙН+ 1000 мин',
+    connectKey: 'both_num',
+    bannerMain: '1000 МИН + ∞ ГБ',
+    bannerSub: 'Хит t2 • 390 ₽/мес',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '1000 мин',
+    monthly: 390,
+    price: 2450,
+    oldPrice: 2950,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Самый популярный непубличный тариф Tele2 (t2): 1000 минут на все сети и безлимитный интернет с переносом остатков.',
+    features: ['1000 минут на все номера России', 'Безлимитный интернет 4G+ и раздача Wi-Fi', 'Новый номер или подключение на ваш номер', 'Быстрая саморегистрация']
+  },
+  {
+    id: 't2-unlim-500',
+    operator: 'tele2',
+    name: 'Т2 Безлимитный Интернет за 500',
+    connectKey: 'new_num',
+    bannerMain: 'РОУТЕР 500 ₽/МЕС',
+    bannerSub: 'Полный безлимит без ограничений',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 500,
+    price: 2500,
+    oldPrice: null,
+    rating: 4.9,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Безлимитный интернет-тариф t2 для 4G-роутеров и модемов с фиксированной платой 500 ₽/мес без ночных и дневных лимитов.',
+    features: ['Полный безлимит 24/7 без урезания скорости', 'Работает в любых 4G-модемах и роутерах', 'Фиксированная абонплата 500 ₽/мес', 'Саморегистрация новой SIM']
+  },
+  {
+    id: 't2-unlim-800-router',
+    operator: 'tele2',
+    name: 'Т2 Безлимитный Интернет 800',
+    connectKey: 'new_num',
+    bannerMain: 'РОУТЕР 4G+ • ∞ ГБ',
+    bannerSub: 'Распродажа • Стабильный канал',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит ГБ',
+    minutes: 'Только сеть',
+    monthly: 800,
+    price: 3500,
+    oldPrice: 4500,
+    rating: 5.0,
+    hit: false,
+    isNew: false,
+    selfReg: true,
+    desc: 'Модемный тариф t2 без лимита трафика и урезания скорости для загородных домов и рабочих точек.',
+    features: ['Безлимитный трафик 24/7', 'Подходит для любых 4G-роутеров и модемов', 'Стабильный отклик в загруженных сетях', 'Быстрая саморегистрация']
+  },
+  {
+    id: 't2-internet-840',
+    operator: 'tele2',
+    name: 'Т2 Интернет 840 Безлимит',
+    connectKey: 'new_num',
+    bannerMain: 'ПРИОРИТЕТ 4G+ ∞',
+    bannerSub: 'Максимальный канал для роутера',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: 'Безлимит (приор.)',
+    minutes: 'Только сеть',
+    monthly: 840,
+    price: 2500,
     oldPrice: null,
     rating: 4.8,
     hit: false,
     isNew: true,
     selfReg: true,
-    desc: 'Новый модемный тариф 2026 года с приоритетом агрегации частот LTE-A для загородного дома и стриминга 4K.',
-    features: ['Агрегация частот LTE Cat.6–Cat.16', 'Без ограничений объёма и скорости', 'Подходит для любых Wi-Fi роутеров', 'Быстрая активация новой SIM']
+    desc: 'Высокоприоритетный безлимитный интернет-тариф t2 для интенсивной нагрузки, удалённой работы и загородных домов.',
+    features: ['Приоритет трафика на базовой станции', 'Полный безлимит без шейпинга', 'Для LTE Cat.6–Cat.16 роутеров и модемов', 'Быстрая саморегистрация']
   },
-
-  // --- МегаФон (6) ---
-  {
-    id: 'mega-online-max',
-    operator: 'megafon',
-    name: 'ОНЛАЙН+ Макс',
-    connectKey: 'new_num',
-    bannerMain: 'LTE-A MAX ∞ ГБ',
-    bannerSub: 'Флагман для роутеров',
-    device: 'router',
-    deviceLabel: 'Роутер / модем',
-    internet: 'Безлимит ГБ',
-    minutes: 'Только сеть',
-    monthly: 600,
-    price: 2490,
-    oldPrice: 2990,
-    rating: 5.0,
-    hit: true,
-    isNew: false,
-    selfReg: true,
-    desc: 'Флагманский интернет-тариф МегаФон на максимальных скоростях LTE Advanced для 4G/5G роутеров и модемов.',
-    features: ['Максимальная скорость МегаФон LTE-A', 'Без ограничений трафика, раздачи и торрентов', 'Работает в любых 4G-роутерах без прошивки', 'Быстрая саморегистрация']
-  },
-  {
-    id: 'mega-online-smart',
-    operator: 'megafon',
-    name: 'ОНЛАЙН+ Смарт',
-    connectKey: 'both_num',
-    bannerMain: '1000 МИН + ∞ ГБ',
-    bannerSub: 'Новый или ваш номер',
-    device: 'phone',
-    deviceLabel: 'Смартфон',
-    internet: 'Безлимит ГБ',
-    minutes: '1000 мин',
-    monthly: 420,
-    price: 2150,
-    oldPrice: null,
-    rating: 4.9,
-    hit: true,
-    isNew: false,
-    selfReg: true,
-    desc: 'Универсальный тариф для смартфона с безлимитным интернетом и пакетом 1000 минут по всей России.',
-    features: ['Безлимитный интернет по всей РФ', 'Бесплатная раздача Wi-Fi включена', 'Звонки на МегаФон не тратят пакет', 'Новая SIM, eSIM или переход со своим номером']
-  },
-  {
-    id: 'mega-start-300',
-    operator: 'megafon',
-    name: 'МегаСтарт 300',
-    connectKey: 'new_num',
-    bannerMain: '60 ГБ • 290 ₽',
-    bannerSub: 'Экономный выбор',
-    device: 'phone',
-    deviceLabel: 'Смартфон',
-    internet: '60 ГБ',
-    minutes: '500 мин',
-    monthly: 290,
-    price: 1200,
-    oldPrice: 1500,
-    rating: 4.7,
-    hit: false,
-    isNew: false,
-    selfReg: true,
-    desc: 'Бюджетное закрытое решение от МегаФон с комфортным пакетом гигабайт и звонков всего за 290 ₽ в месяц.',
-    features: ['Всего 290 ₽ ежемесячная плата', '60 ГБ скоростного интернета', '500 минут по всей России', 'Быстрая саморегистрация']
-  },
-  {
-    id: 'mega-personal-own',
-    operator: 'megafon',
-    name: 'МегаФон Личный VIP',
-    connectKey: 'own_num',
-    bannerMain: '2000 МИН + 5G',
-    bannerSub: 'На ваш действующий номер',
-    device: 'phone',
-    deviceLabel: 'Смартфон',
-    internet: 'Безлимит ГБ',
-    minutes: '2000 мин',
-    monthly: 550,
-    price: 3390,
-    oldPrice: 4100,
-    rating: 5.0,
-    hit: false,
-    isNew: false,
-    selfReg: false,
-    desc: 'Закрытый непубличный тариф на ваш действующий номер МегаФон с максимальной скоростью сети и раздачей.',
-    features: ['Подключается на ваш номер МегаФон', 'Приоритет скорости Pre-5G', '2000 минут на все сети РФ', 'Безлимит на раздачу Wi-Fi']
-  },
-  {
-    id: 'mega-upgrade-tariff',
-    operator: 'megafon',
-    name: 'МегаФон Прокачка Тарифа',
-    connectKey: 'own_tariff',
-    bannerMain: 'БЕЗЛИМИТ + −60%',
-    bannerSub: 'Прямо на ваш тариф',
-    device: 'phone',
-    deviceLabel: 'Смартфон',
-    internet: 'Безлимит ГБ',
-    minutes: 'Ваши минуты',
-    monthly: 260,
-    price: 1950,
-    oldPrice: 2500,
-    rating: 4.9,
-    hit: true,
-    isNew: true,
-    selfReg: false,
-    desc: 'Подключение постоянной скидки до 60% и безлимитного интернета на ваш текущий тариф МегаФон без смены плана.',
-    features: ['Ваш текущий тариф сохраняется полностью', 'Скидка до 60% бессрочно', 'Подключение безлимитного трафика', 'Дистанционная активация']
-  },
-  {
-    id: 'mega-modem-pro-2026',
-    operator: 'megafon',
-    name: 'МегаРоутер Профи 2026',
-    connectKey: 'new_num',
-    bannerMain: '1 ТБ / БЕЗЛИМИТ',
-    bannerSub: 'Стабильный канал 24/7',
-    device: 'router',
-    deviceLabel: 'Роутер / модем',
-    internet: 'Безлимит ГБ',
-    minutes: 'Только сеть',
-    monthly: 690,
-    price: 2790,
-    oldPrice: null,
-    rating: 4.9,
-    hit: false,
-    isNew: true,
-    selfReg: true,
-    desc: 'Специализированная SIM-карта для интенсивной работы в роутерах, видеонаблюдения и загородных сетей.',
-    features: ['Выделенный приоритет на базовой станции', 'Без ночных и дневных ограничений', 'Поддержка всех 4G/5G роутеров', 'Стабильная работа VPN и стриминга']
-  },
-
-  // --- Tele2 (4) ---
   {
     id: 't2-black-unlim',
     operator: 'tele2',
-    name: 'Т2 Блэк Безлимит',
+    name: 'Т2 Блэк Безлимит 800',
     connectKey: 'both_num',
     bannerMain: 'BLACK БЕЗЛИМИТ',
     bannerSub: '800 мин • Вечные остатки',
@@ -997,32 +1286,11 @@ const TARIFFS = [
     price: 1990,
     oldPrice: 2450,
     rating: 4.8,
-    hit: true,
-    isNew: false,
-    selfReg: true,
-    desc: 'Непубличный тариф Tele2 с полным безлимитом трафика, вечным переносом минут и бесплатной раздачей.',
-    features: ['Безлимитный интернет 4G+', 'Остатки минут не сгорают', 'Раздача интернета без доплат', 'Новая SIM или на ваш номер']
-  },
-  {
-    id: 't2-router-300',
-    operator: 'tele2',
-    name: 'Т2 Модем Профи',
-    connectKey: 'new_num',
-    bannerMain: '300 ГБ + НОЧЬ ∞',
-    bannerSub: 'Для 4G модемов и роутеров',
-    device: 'router',
-    deviceLabel: 'Роутер / модем',
-    internet: '300 ГБ + ночь ∞',
-    minutes: 'Только сеть',
-    monthly: 490,
-    price: 1750,
-    oldPrice: null,
-    rating: 4.7,
     hit: false,
     isNew: false,
     selfReg: true,
-    desc: 'Надёжный тариф для роутеров в загородный дом с большим объёмом дневного трафика и ночным безлимитом.',
-    features: ['300 ГБ днём + полный безлимит ночью', 'Для любых 4G-модемов и роутеров', 'Удобный контроль в личном кабинете', 'Саморегистрация']
+    desc: 'Непубличный тариф t2 с полным безлимитом трафика, вечным переносом минут и бесплатной раздачей.',
+    features: ['Безлимитный интернет 4G+', 'Остатки минут не сгорают', 'Раздача интернета без доплат', 'Новый номер или на ваш номер']
   },
   {
     id: 't2-max-vip',
@@ -1030,7 +1298,7 @@ const TARIFFS = [
     name: 'Т2 Максимум 2500',
     connectKey: 'own_num',
     bannerMain: '2500 МИН + ∞ ГБ',
-    bannerSub: 'На ваш номер Tele2',
+    bannerSub: 'На ваш номер Tele2 (t2)',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Безлимит ГБ',
@@ -1042,16 +1310,16 @@ const TARIFFS = [
     hit: false,
     isNew: false,
     selfReg: false,
-    desc: 'Тариф для активных звонков и максимального трафика без ограничений с переходом на ваш номер Tele2.',
-    features: ['2500 минут на все номера РФ', 'Безлимитный интернет и раздача', 'Подключается на ваш номер Tele2', 'Поддержка eSIM']
+    desc: 'Тариф для активных звонков и максимального трафика без ограничений с подключением на ваш номер t2.',
+    features: ['2500 минут на все номера РФ', 'Безлимитный интернет и раздача', 'Подключается на ваш номер t2', 'Поддержка eSIM']
   },
   {
     id: 't2-discount-own',
     operator: 'tele2',
-    name: 'Т2 Скидка 50% + Гиги',
-    connectKey: 'own_tariff',
-    bannerMain: 'СКИДКА −50%',
-    bannerSub: 'Прямо на ваш тариф t2',
+    name: 'Т2 Скидка 50% + 50 ГБ',
+    connectKey: 'own_num',
+    bannerMain: 'СКИДКА −50% + 50 ГБ',
+    bannerSub: 'Подключение на ваш номер t2',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: '+50 ГБ каждый мес',
@@ -1061,38 +1329,80 @@ const TARIFFS = [
     oldPrice: null,
     rating: 4.8,
     hit: false,
-    isNew: true,
+    isNew: false,
     selfReg: false,
-    desc: 'Подключение бессрочной скидки 50% и дополнительного пакета трафика на ваш действующий тариф Tele2.',
-    features: ['Сохраняете ваш тариф и накопленные остатки', 'Скидка 50% на абонентскую плату', 'Дополнительные +50 ГБ ежемесячно', 'Без замены SIM-карты']
+    desc: 'Подключение бессрочной скидки 50% и дополнительного пакета трафика на ваш действующий номер t2.',
+    features: ['Сохраняете ваш номер и накопленные остатки', 'Скидка 50% на абонентскую плату', 'Дополнительные +50 ГБ ежемесячно', 'Без замены SIM-карты']
   },
 
-  // --- YOTA (4) ---
+  // --- YOTA (6) ---
   {
-    id: 'yota-router-max',
+    id: 'yota-unlim-175',
     operator: 'yota',
-    name: 'YOTA Роутер Безлимит',
+    name: 'YOTA Безлимитный Интернет 175',
     connectKey: 'new_num',
-    bannerMain: 'РОУТЕР БЕЗЛИМИТ',
+    bannerMain: '175 ₽/МЕС • ∞ ГБ',
+    bannerSub: 'Хит продаж • Безлимит 4G/LTE',
+    device: 'phone',
+    deviceLabel: 'Смартфон',
+    internet: 'Безлимит ГБ',
+    minutes: '300 мин',
+    monthly: 175,
+    price: 1950,
+    oldPrice: 3500,
+    rating: 5.0,
+    hit: true,
+    isNew: false,
+    selfReg: true,
+    desc: 'Легендарный непубличный тариф YOTA с абонентской платой всего 175 ₽/мес и полным безлимитным интернетом по всей России.',
+    features: ['Рекордная абонплата 175 ₽/мес', 'Полный безлимит 4G/LTE на вышках МегаФон', '300 минут на номера России', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'yota-unlim-440-router',
+    operator: 'yota',
+    name: 'YOTA Безлимитный Интернет 440',
+    connectKey: 'new_num',
+    bannerMain: 'РОУТЕР 440 ₽/МЕС',
     bannerSub: 'Вышки МегаФон • LTE Max',
     device: 'router',
     deviceLabel: 'Роутер / модем',
     internet: 'Безлимит ГБ',
     minutes: 'Только сеть',
-    monthly: 500,
-    price: 2100,
-    oldPrice: 2590,
-    rating: 4.9,
+    monthly: 440,
+    price: 2000,
+    oldPrice: 3500,
+    rating: 5.0,
     hit: true,
     isNew: false,
     selfReg: true,
-    desc: 'Легендарный безлимитный интернет YOTA для модемов и Wi-Fi роутеров на инфраструктуре вышек МегаФон.',
-    features: ['Полный безлимит на максимальной скорости', 'Широкое покрытие по всей России', 'Работает в любом 4G-роутере без прошивки', 'Быстрая саморегистрация']
+    desc: 'Безлимитный интернет YOTA для модемов и Wi-Fi роутеров за 440 ₽/мес на инфраструктуре базовых станций МегаФон.',
+    features: ['Абонентская плата 440 ₽/мес', 'Полный безлимит на максимальной скорости', 'Работает в любом 4G-роутере без прошивки', 'Быстрая саморегистрация']
+  },
+  {
+    id: 'yota-100gb-1500',
+    operator: 'yota',
+    name: 'YOTA 100 ГБ Интернета',
+    connectKey: 'new_num',
+    bannerMain: '100 ГБ • 290 ₽/МЕС',
+    bannerSub: 'Для роутеров и модемов',
+    device: 'router',
+    deviceLabel: 'Роутер / модем',
+    internet: '100 ГБ',
+    minutes: 'Только сеть',
+    monthly: 290,
+    price: 1500,
+    oldPrice: null,
+    rating: 5.0,
+    hit: false,
+    isNew: true,
+    selfReg: true,
+    desc: 'Выгодный пакет 100 ГБ интернета в месяц для дачных роутеров, планшетов и систем видеонаблюдения.',
+    features: ['100 ГБ скоростного LTE интернета', 'Низкая абонплата 290 ₽/мес', 'Подходит для любых модемов и роутеров', 'Быстрая саморегистрация']
   },
   {
     id: 'yota-smart-350',
     operator: 'yota',
-    name: 'YOTA Смарт Безлимит',
+    name: 'YOTA Смарт Безлимит 350',
     connectKey: 'both_num',
     bannerMain: '∞ ГБ • 350 ₽/МЕС',
     bannerSub: '500 мин • Безлимит SMS',
@@ -1108,33 +1418,33 @@ const TARIFFS = [
     isNew: false,
     selfReg: true,
     desc: 'Чистый тариф без навязанных услуг: безлимитный интернет, 500 минут, безлимитные SMS и раздача Wi-Fi.',
-    features: ['Абонентская плата 350 ₽/мес', 'Безлимитный 4G/LTE интернет и SMS', 'Никаких скрытых подписок и списаний', 'Новая SIM или переход со своим номером']
+    features: ['Абонентская плата 350 ₽/мес', 'Безлимитный 4G/LTE интернет и SMS', 'Никаких скрытых подписок и списаний', 'Новый номер или подключение на ваш номер']
   },
   {
-    id: 'yota-discount-own',
+    id: 'yota-discount-70',
     operator: 'yota',
-    name: 'YOTA Скидка 50% Навсегда',
-    connectKey: 'own_tariff',
-    bannerMain: 'СКИДКА −50%',
-    bannerSub: 'На ваш текущий тариф YOTA',
+    name: 'YOTA Скидка 70% Навсегда',
+    connectKey: 'own_num',
+    bannerMain: 'СКИДКА −70%',
+    bannerSub: 'Подключение на ваш номер YOTA',
     device: 'phone',
     deviceLabel: 'Смартфон',
     internet: 'Ваш пакет ГБ',
     minutes: 'Ваши минуты',
-    monthly: 225,
-    price: 1590,
-    oldPrice: 1990,
+    monthly: 195,
+    price: 1850,
+    oldPrice: 2500,
     rating: 4.9,
     hit: false,
     isNew: true,
     selfReg: false,
-    desc: 'Бессрочная скидка 50% на абонентскую плату для вашего действующего конструктора тарифа YOTA без замены SIM.',
-    features: ['Ваш номер и конструктор тарифа сохраняются', 'Скидка 50% каждый месяц навсегда', 'Дистанционная активация за 1–2 дня', 'Без скрытых условий']
+    desc: 'Бессрочная скидка 70% на абонентскую плату для вашего действующего номера YOTA без замены SIM-карты.',
+    features: ['Ваш номер YOTA сохраняется без изменений', 'Скидка 70% каждый месяц навсегда', 'Дистанционная активация за 1–2 дня', 'Без скрытых условий']
   },
   {
     id: 'yota-business-ultra',
     operator: 'yota',
-    name: 'YOTA Ультра Бизнес',
+    name: 'YOTA Ультра Бизнес 24/7',
     connectKey: 'new_num',
     bannerMain: 'ПРИОРИТЕТ 24/7',
     bannerSub: 'Для LTE Cat.6–Cat.16',
@@ -1143,11 +1453,11 @@ const TARIFFS = [
     internet: 'Безлимит (приор.)',
     minutes: 'Только сеть',
     monthly: 790,
-    price: 4290,
+    price: 3690,
     oldPrice: 4900,
     rating: 5.0,
     hit: false,
-    isNew: true,
+    isNew: false,
     selfReg: false,
     desc: 'Выделенный приоритет на базовой станции и максимальная стабильность канала для удалённой работы и стриминга.',
     features: ['Высокий приоритет в загруженных сетях', 'Полный безлимит 24/7 без шейпинга', 'Идеально для LTE Cat.6–Cat.16 роутеров', 'Стабильный отклик для видеозвонков']
@@ -1155,15 +1465,15 @@ const TARIFFS = [
 ];
 
 const DEFAULT_REVIEWS = [
-  { name: 'Алексей К.', op: 'МегаФон', stars: 5, date: '26.11.2026', text: 'Взял ОНЛАЙН+ Макс в загородный 4G роутер. Скорость стабильно 90–115 Мбит/с, саморегистрация прошла за 5 минут.' },
-  { name: 'Дмитрий В.', op: 'билайн', stars: 5, date: '22.11.2026', text: 'Подключил БИ Безлимит Pro — работает из коробки в модеме без каких-либо танцев с прошивкой. Торренты и 4K ТВ тянет отлично.' },
-  { name: 'Марина С.', op: 'МТС', stars: 5, date: '19.11.2026', text: 'Подключила скидку 70% прямо на свой тариф МТС — номер остался прежним, а платить стала в три раза меньше!' }
+  { name: 'Алексей К.', op: 'МегаФон', stars: 5, date: '30.11.2026', text: 'Подключил МегаФон Безлимитный ТОРРЕНТ в загородный 4G роутер — скорость 95–120 Мбит/с, закачки идут без ограничений!' },
+  { name: 'Дмитрий В.', op: 'МТС', stars: 5, date: '27.11.2026', text: 'Смарт для своих Безлимит за 250 руб/мес подключили прямо на мой действующий номер МТС. Всё работает отлично.' },
+  { name: 'Марина С.', op: 'YOTA', stars: 5, date: '24.11.2026', text: 'Взяла YOTA Безлимитный Интернет 175 — абонентская плата реально 175 рублей в месяц, интернет летает.' }
 ];
 
 const FAQ_ITEMS = [
   {
-    q: 'В чём разница между «Новый номер», «На ваш номер» и «На ваш тариф»?',
-    a: '«Новый номер» — выдаётся новая SIM-карта или eSIM с выбранным тарифом. «На ваш номер» — вы сохраняете свой номер, а тарифный план меняется на закрытый. «На ваш тариф» — ваш текущий тариф и номер остаются без изменений, но к ним подключается постоянная скидка или безлимитный интернет.'
+    q: 'В чём разница между форматами «Новый номер» и «На ваш номер»?',
+    a: '«Новый номер» — выдаётся новая SIM-карта или eSIM с выбранным тарифом. «На ваш номер» — вы сохраняете свой действующий номер, а на него подключается выбранный закрытый тариф или постоянная скидка без замены SIM-карты.'
   },
   {
     q: 'Будут ли модемные тарифы работать в обычном 4G-роутере без смены IMEI?',
@@ -1171,7 +1481,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Как быстро активируется подключение после создания заявки?',
-    a: 'Тарифы с саморегистрацией активируются за 5–15 минут. Переход со своим номером или подключение скидки на ваш текущий тариф обычно занимает от 1 до 3 рабочих дней.'
+    a: 'Тарифы с саморегистрацией активируются за 5–15 минут. Подключение на ваш действующий номер обычно занимает от 1 до 3 рабочих дней.'
   },
   {
     q: 'Сохраняются ли условия и абонентская плата на постоянной основе?',
@@ -1186,8 +1496,8 @@ let state = {
   operator: 'all',
   device: 'all',
   format: 'all',
-  cart: SafeStorage.get('metarif_cart_v3', []),
-  reviews: SafeStorage.get('metarif_reviews_v3', DEFAULT_REVIEWS),
+  cart: SafeStorage.get('metarif_cart_v5', []),
+  reviews: SafeStorage.get('metarif_reviews_v5', DEFAULT_REVIEWS),
   connectType: 'Новый номер'
 };
 
@@ -1547,8 +1857,7 @@ function renderCatalog() {
     if (state.operator !== 'all' && t.operator !== state.operator) return false;
     if (state.device !== 'all' && t.device !== state.device) return false;
     if (state.format === 'new' && t.connectKey !== 'new_num' && t.connectKey !== 'both_num') return false;
-    if (state.format === 'own_num' && t.connectKey !== 'own_num' && t.connectKey !== 'both_num') return false;
-    if (state.format === 'own_tariff' && t.connectKey !== 'own_tariff') return false;
+    if (state.format === 'own' && t.connectKey !== 'own_num' && t.connectKey !== 'both_num') return false;
     if (query) {
       const opName = OPERATORS.find(o => o.id === t.operator)?.name || '';
       const cLabel = CONNECT_BADGE_MAP[t.connectKey].label;
@@ -1559,6 +1868,7 @@ function renderCatalog() {
   });
 
   if (sort === 'hits') list.sort((a, b) => (b.hit - a.hit) || (b.rating - a.rating));
+  if (sort === 'new') list.sort((a, b) => (b.isNew - a.isNew) || (b.hit - a.hit));
   if (sort === 'sale') list.sort((a, b) => ((b.oldPrice ? 1 : 0) - (a.oldPrice ? 1 : 0)) || (a.price - b.price));
   if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
   if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
@@ -1792,7 +2102,7 @@ function clearCart() {
 }
 
 function saveCart() {
-  SafeStorage.set('metarif_cart_v3', state.cart);
+  SafeStorage.set('metarif_cart_v5', state.cart);
   renderCart();
 }
 
@@ -1990,7 +2300,7 @@ function addReview() {
   }
   const now = new Date().toLocaleDateString('ru-RU');
   state.reviews.unshift({ name, op, stars, date: now, text });
-  SafeStorage.set('metarif_reviews_v3', state.reviews);
+  SafeStorage.set('metarif_reviews_v5', state.reviews);
   document.getElementById('revName').value = '';
   document.getElementById('revText').value = '';
   toggleReviewForm();
